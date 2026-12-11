@@ -15,11 +15,11 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-s
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(12px,3vw);background:var(--deep);color:#fff;flex-wrap:wrap}
-#top img{height:42px;background:#fff;border-radius:10px;padding:3px 6px}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(12px,3vw);background:linear-gradient(#fffaf0,#f4e8cc);color:var(--deep);flex-wrap:wrap;box-shadow:0 3px 14px #0002}
+#top img{height:46px;width:auto;background:none;border-radius:0;padding:0;filter:drop-shadow(0 1px 1px #0003)}
 #top .t{font-family:"Baloo 2";font-weight:800;font-size:19px;margin-right:auto}
-.chip{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
-#snd,#mus{min-height:36px;border-radius:99px;padding:4px 12px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:15px}
+.chip{background:rgba(14,62,84,.10);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+#snd,#mus{min-height:36px;border-radius:99px;padding:4px 12px;background:rgba(14,62,84,.10);color:var(--deep);font-weight:800;font-size:15px}
 #vol{width:84px;accent-color:#ffc93c}
 @media(max-width:560px){#vol{display:none}#top .t{display:none}}
 #app{max-width:1100px;margin:0 auto;padding:16px max(12px,3vw) 40px}
@@ -42,7 +42,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 /* guide owl */
 .guide{display:flex;gap:12px;align-items:flex-end;margin-bottom:16px}
-.guide .owlbox{flex:none;width:clamp(86px,14vw,130px)}
+.guide .owlbox{flex:none;width:clamp(120px,21vw,200px)}
 .bubble{position:relative;background:#fff;border-radius:20px;padding:14px 18px;font-weight:700;font-size:17px;box-shadow:0 4px 0 rgba(15,95,122,.12);margin-bottom:18px;flex:1}
 .bubble::before{content:"";position:absolute;left:-12px;bottom:18px;border:12px solid transparent;border-right-color:#fff;border-left:0}
 .bubble:empty{visibility:hidden}
@@ -212,7 +212,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 #finale.out{opacity:0}
 .fstars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:tw 1.8s ease-in-out infinite alternate}
 .fwrap{position:relative;display:flex;align-items:center;gap:clamp(12px,3vw,40px);max-width:1000px;width:100%;flex-wrap:wrap;justify-content:center}
-.fowl{width:min(60vh,80vw,500px);animation:grow 1.8s cubic-bezier(.3,1.35,.5,1) both;filter:drop-shadow(0 0 40px rgba(255,236,150,.45))}
+.fowl{width:min(70vh,84vw,600px);animation:grow 1.8s cubic-bezier(.3,1.35,.5,1) both;filter:drop-shadow(0 0 40px rgba(255,236,150,.45))}
 @keyframes grow{0%{transform:scale(.15) translateY(40%);opacity:0}25%{opacity:1}100%{transform:none}}
 .fside{flex:1;min-width:260px;max-width:480px;animation:up .6s 1.4s both}
 .fach{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffe082,#ffb74d);color:#3b2200;font:800 clamp(20px,3vw,28px) "Baloo 2";border-radius:16px;padding:8px 16px;box-shadow:0 5px 0 #e08e2b}
@@ -228,7 +228,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 @keyframes gust{to{transform:translateX(330%)}}
 .kpages b{position:absolute;right:-60px;width:34px;height:44px;background:#fffbe9;border:2px solid #d8c9a0;border-radius:4px;animation:pfly 2.4s ease-in forwards}
 @keyframes pfly{0%{transform:translateX(0) rotate(0)}100%{transform:translateX(-130vw) translateY(-20vh) rotate(-900deg)}}
-.kbody{position:absolute;right:6%;top:8%;width:min(52vh,60vw,460px);animation:kfly 1.2s cubic-bezier(.2,1.2,.4,1) both;transition:transform 1s ease-in,opacity 1s}
+.kbody{position:absolute;right:6%;top:8%;width:min(66vh,74vw,640px);animation:kfly 1.2s cubic-bezier(.2,1.2,.4,1) both;transition:transform 1s ease-in,opacity 1s}
 .kbody img{width:100%;display:block;animation:kwob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(150,110,255,.6))}
 #karma.talking .kbody img{animation:kwob .5s ease-in-out infinite,kpulse .25s ease-in-out infinite alternate}
 @keyframes kfly{from{transform:translateX(120%) scale(.6) rotate(20deg)}to{transform:none}}
@@ -239,7 +239,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 .kbub{position:absolute;left:5%;top:16%;max-width:min(46vw,460px);background:#2b2452;color:#fff;border:3px solid #8f7cff;border-radius:22px;padding:16px 20px;font:800 clamp(18px,2.6vw,26px) "Baloo 2",sans-serif;box-shadow:0 0 30px rgba(143,124,255,.5);transition:opacity .4s}
 .kbub:empty{display:none}
 .kowl{position:absolute;left:4%;bottom:6%;display:flex;align-items:flex-end;gap:12px;animation:up .5s both}
-.kowl .owl{width:min(30vh,40vw,240px)}
+.kowl .owl{width:min(44vh,50vw,360px)}
 .kob{background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;font-weight:800;font-size:clamp(16px,2.2vw,21px);max-width:360px;margin:0 0 30px}
 @media(max-width:640px){.kbub{left:4%;right:4%;max-width:none;top:auto;bottom:46%}.kbody{top:4%;right:18%}}
 #bfin{position:fixed;inset:0;z-index:92;background:#0e1430;display:grid;place-items:center;overflow:hidden;transition:opacity .5s}
@@ -257,20 +257,23 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 #bfin .bcap span{font-size:1.3em}
 #bfin.built .bcap{opacity:1;transform:translate(-50%,0) scale(1)}
 #bskip{position:absolute;right:3%;bottom:4%}
-@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
-#wipe{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 50%,#7e57c2,#2b2452 70%);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1.5%));animation:iris .75s cubic-bezier(.5,0,.2,1) forwards}
-@keyframes iris{0%{--r:0%;opacity:1}85%{--r:75%;opacity:1}100%{--r:80%;opacity:0}}
-#wipe i{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe082;box-shadow:0 0 14px 4px rgba(255,224,130,.8);animation:sparkout .7s ease-out forwards}
-#wipe i:nth-child(1){left:50%;top:50%;--dx:-40vw;--dy:-30vh}#wipe i:nth-child(2){left:50%;top:50%;--dx:42vw;--dy:-26vh}#wipe i:nth-child(3){left:50%;top:50%;--dx:-34vw;--dy:34vh}
-#wipe i:nth-child(4){left:50%;top:50%;--dx:36vw;--dy:32vh}#wipe i:nth-child(5){left:50%;top:50%;--dx:0vw;--dy:-44vh}#wipe i:nth-child(6){left:50%;top:50%;--dx:0vw;--dy:44vh}
+#wipe{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;animation:mistout 1.5s ease-in forwards}
+#wipe b{position:absolute;width:80vmax;height:60vmax;border-radius:50%;filter:blur(36px);background:radial-gradient(closest-side,rgba(255,255,255,.97),rgba(226,216,255,.85) 55%,rgba(226,216,255,0));animation:mistdrift 1.5s ease-in-out forwards}
+#wipe b:nth-child(1){left:-30vmax;top:-20vmax;--mx:34vw;--my:-6vh}#wipe b:nth-child(2){right:-34vmax;top:-6vmax;--mx:-38vw;--my:8vh}
+#wipe b:nth-child(3){left:-14vmax;bottom:-24vmax;--mx:30vw;--my:10vh}#wipe b:nth-child(4){right:-18vmax;bottom:-28vmax;--mx:-34vw;--my:-8vh}
+#wipe b:nth-child(5){left:22vw;top:12vh;width:60vmax;--mx:-10vw;--my:-10vh}
+#wipe i{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff6c2;box-shadow:0 0 14px 5px rgba(255,236,150,.9);animation:sparkout 1.3s ease-out forwards;left:50%;top:50%}
+#wipe i:nth-of-type(1){--dx:-40vw;--dy:-30vh}#wipe i:nth-of-type(2){--dx:42vw;--dy:-26vh}#wipe i:nth-of-type(3){--dx:-34vw;--dy:34vh}#wipe i:nth-of-type(4){--dx:36vw;--dy:32vh}#wipe i:nth-of-type(5){--dx:6vw;--dy:-44vh}#wipe i:nth-of-type(6){--dx:-8vw;--dy:44vh}
+@keyframes mistout{0%{opacity:1}35%{opacity:1}100%{opacity:0}}
+@keyframes mistdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--mx),var(--my)) scale(1.25)}}
 @keyframes sparkout{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
-#app.enter{animation:appin .55s .12s cubic-bezier(.2,.9,.3,1) both}
-@keyframes appin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+#app.enter{animation:appin 1s .15s ease-out both}
+@keyframes appin{from{opacity:0;filter:blur(8px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
 .kskip{position:absolute;right:4%;bottom:5%;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 16px;font-weight:800;border:2px solid rgba(255,255,255,.4)}
 #mock{position:fixed;inset:0;z-index:96;background:rgba(20,16,50,.55);transition:opacity .35s;animation:kin .2s ease-out}
 #mock.out{opacity:0}
 .mgust i{position:absolute;left:-30%;width:45%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(210,200,255,.7),transparent);animation:gust .7s linear infinite}
-.mk{position:absolute;right:5%;bottom:10%;display:flex;flex-direction:column;align-items:center;width:min(42vh,50vw,360px);animation:kfly .7s cubic-bezier(.2,1.2,.4,1) both}
+.mk{position:absolute;right:4%;bottom:6%;display:flex;flex-direction:column;align-items:center;width:min(56vh,62vw,480px);animation:kfly .7s cubic-bezier(.2,1.2,.4,1) both}
 .mk img{width:100%;filter:drop-shadow(0 0 26px rgba(150,110,255,.7));animation:kwob 1.2s ease-in-out infinite}
 #mock.laugh .mk img{animation:kwob .35s ease-in-out infinite,kpulse .2s ease-in-out infinite alternate}
 .mk p{position:absolute;bottom:92%;right:30%;width:max-content;max-width:min(54vw,420px);margin:0;background:#2b2452;color:#fff;border:3px solid #8f7cff;border-radius:20px;padding:10px 16px;font:800 clamp(17px,2.3vw,24px) "Baloo 2",sans-serif;box-shadow:0 0 24px rgba(143,124,255,.5)}
@@ -374,10 +377,10 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 .donechips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .donechips span{background:#c8f0c9;border:2px solid #4caf50;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
 .sky{position:relative;min-height:230px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:flex-start;padding:14px;border-radius:22px;background:linear-gradient(#bfe6ff,#fff5d6);border:3px solid #fff;box-shadow:0 4px 0 var(--line)}
-.chip{padding:10px 16px;border-radius:18px;background:#fff;border:3px solid var(--sea);font-weight:700;font-size:17px;cursor:grab;box-shadow:0 4px 0 #0002;animation:bob var(--t,3s) ease-in-out infinite alternate;max-width:100%;text-align:left}
-.chip.sel{background:#ffe27a;border-color:#f4a000;transform:scale(1.07)}
-.chip.bad{animation:shk .4s;background:#ffd0d0}
-.chip.gone{display:none}
+.sch{padding:10px 16px;border-radius:18px;background:#fff;border:3px solid var(--sea);font-weight:700;font-size:17px;cursor:grab;box-shadow:0 4px 0 #0002;animation:bob var(--t,3s) ease-in-out infinite alternate;max-width:100%;text-align:left}
+.sch.sel{background:#ffe27a;border-color:#f4a000;transform:scale(1.07)}
+.sch.bad{animation:shk .4s;background:#ffd0d0}
+.sch.gone{display:none}
 @keyframes bob{from{translate:0 -4px}to{translate:0 5px}}
 .baskets{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;margin-top:14px}
 .basket{position:relative;min-height:96px;border-radius:10px 10px 26px 26px;border:4px solid #8d5a2b;background:repeating-linear-gradient(90deg,#d9a566 0 14px,#c68f4e 14px 28px);color:#4a2a08;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px;box-shadow:0 5px 0 #8d5a2b66;cursor:pointer;text-align:center}
@@ -413,6 +416,13 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 .fs:hover{background:#fff3c4}.fs.ok{background:#c8f0c9;border:2px solid #4caf50}.fs.no{background:#ffd0d0;border-color:#e53935;animation:shk .4s}.fs.off{opacity:.35;pointer-events:none}
 .sent.hunt .w{cursor:zoom-in}
 @media(max-width:600px){.arena{height:420px}.bal{min-width:110px;font-size:16px}}
+
+/* masal tozu */
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#dust i{position:absolute;bottom:-20px;width:7px;height:7px;border-radius:50%;background:#fff3b0;box-shadow:0 0 12px 4px rgba(255,214,102,.75);opacity:0;animation:dustup var(--d,14s) linear var(--w,0s) infinite}
+@keyframes dustup{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:.9}50%{transform:translate(var(--sx,20px),-55vh) scale(1)}90%{opacity:.7}100%{transform:translate(calc(var(--sx,20px)*-1),-112vh) scale(.5);opacity:0}}
+#top,#app{position:relative;z-index:1}#top{position:sticky}
+.card{box-shadow:0 4px 0 var(--line),0 0 30px rgba(255,214,120,.25)}
 </style>
 </head>
 <body>
@@ -425,6 +435,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
   <button id="mus" type="button" aria-pressed="true">Müzik: açık</button>
   <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Müzik ve efekt ses düzeyi" title="Ses düzeyi">
 </header>
+<div id="dust" aria-hidden="true"></div>
 <main id="app"><p>Yükleniyor…</p></main>
 <script>
 {
@@ -694,7 +705,7 @@ musBtn.onclick=()=>{G.music=G.music===false;save();setMus();auInit();if(G.music)
 volIn.oninput=()=>{G.vol=+volIn.value;save();auVol()};
 sndBtn.onclick=()=>{G.sound=!G.sound;save();setSnd();if(!G.sound) stopSpeak();};
 let wipeOK=false;
-function wipe(){ if(!wipeOK) return; document.getElementById('wipe')?.remove(); const w=document.createElement('div'); w.id='wipe'; w.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>'; document.body.appendChild(w); setTimeout(()=>w.remove(),900); try{ if(AU.ctx) SFX.swish() }catch(e){} }
+function wipe(){ if(!wipeOK) return; document.getElementById('wipe')?.remove(); const w=document.createElement('div'); w.id='wipe'; w.innerHTML='<b></b><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i><i></i>'; document.body.appendChild(w); setTimeout(()=>w.remove(),1600); try{ if(AU.ctx) SFX.swish() }catch(e){} }
 function fresh(){stopSpeak();window.scrollTo(0,0);wipe();const a=document.getElementById('app');if(a){a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter')}}
 let speakTok=0;
 function stopSpeak(){speakTok++;try{speechSynthesis.cancel()}catch(e){}}
@@ -807,15 +818,15 @@ function sfx(n){ try{ if(!AU.ctx) auInit(); if(AU.ctx&&SFX[n]) SFX[n]() }catch(e
 document.addEventListener('pointerdown',e=>{ auInit(); if(e.target.closest('button,.opt,.w,.wk,a.btn,input[type=range]')) sfx('click') },true);
 /* ===================== BİLGE (SVG) ===================== */
 const POSE={"":"bilge",happy:"bilge-mutlu",sad:"bilge-uzgun",angry:"bilge-kizgin",think:"bilge-dusun",clap:"bilge-alkis"};
-const PNAMES=["bilge","bilge-mutlu","bilge-uzgun","bilge-kizgin","bilge-konusma","bilge-acik","bilge-gogus","bilge-dusun","bilge-alkis"];
-const HASB=["bilge","bilge-acik"];
+const PNAMES=["bilge","bilge-mutlu","bilge-uzgun","bilge-kizgin","bilge-dusun","bilge-alkis"];
+const HASB=["bilge"];
 const fsrc=(p,l)=>`f/${p}_${l}.webp`;
 /* konuşurken sırayla değişen jestler (duyguya göre) */
-const GEST={"":["bilge-konusma","bilge-acik","bilge-gogus","bilge","bilge-acik","bilge-konusma","bilge-dusun"],
- happy:["bilge-alkis","bilge-mutlu","bilge-acik","bilge-alkis"],
- think:["bilge-dusun","bilge-konusma","bilge-dusun","bilge-gogus"],
- sad:["bilge-uzgun","bilge-gogus","bilge-uzgun"],
- angry:["bilge-kizgin","bilge-konusma","bilge-kizgin","bilge-acik"]};
+const GEST={"":["bilge","bilge","bilge-dusun","bilge","bilge-alkis"],
+ happy:["bilge-mutlu","bilge-alkis","bilge-mutlu"],
+ think:["bilge-dusun","bilge","bilge-dusun"],
+ sad:["bilge-uzgun"],
+ angry:["bilge-kizgin","bilge-kizgin","bilge"]};
 PNAMES.forEach(p=>{[0,2,3].concat(HASB.includes(p)?['b']:[]).forEach(l=>{const i=new Image();i.src=fsrc(p,l)})});["karma.png","tini.png","fener.png"].forEach(src=>{const i=new Image();i.src=src});
 function owl(mood=""){const p=POSE[mood]||"bilge";const set=on=>`<div class="set${on?' on':''}"><img class="bd" src="${fsrc(p,0)}" alt="" draggable="false"><img class="hd" src="${fsrc(p,0)}" alt="" draggable="false"></div>`;
  return `<div class="owl ${mood}" data-m="${mood}" data-p="${p}" data-l="0"><div class="rig">${set(1)}${set(0)}</div><span class="fx"><i></i><i></i><i></i></span></div>`}
@@ -838,7 +849,7 @@ setInterval(()=>{ const now=Date.now();
  document.querySelectorAll('.owl').forEach(o=>{ const m=o.dataset.m||"", talk=o.classList.contains('talk');
   if(talk){ if(!o._next||now>=o._next){ const g=GEST[m]||GEST[""]; let k; do{k=Math.floor(Math.random()*g.length)}while(g.length>1&&g[k]===o.dataset.p); frame(o,g[k]); o._next=now+1000+Math.random()*800; } }
   else { if(o._wasTalk){ mouth(o,0); frame(o,POSE[m]||"bilge"); o._next=now+5000+Math.random()*4000; }
-   else if(m===""&&o._next&&now>=o._next){ frame(o,Math.random()<.5?"bilge-dusun":"bilge-acik"); setTimeout(()=>{ if(!o.classList.contains('talk')) frame(o,POSE[o.dataset.m||""]||"bilge") },1400+Math.random()*700); o._next=now+7000+Math.random()*6000; }
+   else if(m===""&&o._next&&now>=o._next){ frame(o,Math.random()<.5?"bilge-dusun":"bilge-alkis"); setTimeout(()=>{ if(!o.classList.contains('talk')) frame(o,POSE[o.dataset.m||""]||"bilge") },1400+Math.random()*700); o._next=now+7000+Math.random()*6000; }
    else if(!o._next) o._next=now+5000+Math.random()*4000; }
   o._wasTalk=talk;
   if(HASB.includes(o.dataset.p)&&!o._bk&&(!o._nb||now>=o._nb)){ o._bk=1; const keep=o.dataset.l; mouth(o,'b'); setTimeout(()=>{ o._bk=0; if(o.dataset.l==='b') mouth(o,keep==='b'?0:keep) },150); o._nb=now+2200+Math.random()*3200; }
@@ -1006,7 +1017,7 @@ function pine(x,y,s,dl=0){return `<ellipse cx="${x+5*s}" cy="${y+2}" rx="${22*s}
 function tuft(x,y,c="#4c9a2a"){return `<path d="M${x-8} ${y} q2 -12 4 -14 q0 8 2 14 q2 -16 6 -18 q-2 10 0 18 q4 -10 8 -12 q-4 6 -4 12z" fill="${c}"/>`}
 function rock(x,y,s=1){return `<ellipse cx="${x}" cy="${y}" rx="${12*s}" ry="${7*s}" fill="#78849a"/><ellipse cx="${x-3*s}" cy="${y-2*s}" rx="${6*s}" ry="${3*s}" fill="#a7b2c4"/><path d="M${x-16*s} ${y+5*s} q16 6 32 0" stroke="#e1f5fe" stroke-width="2" fill="none" opacity=".8"/>`}
 function bird(y,dur,dl,s=1){return `<g class="fly" style="animation-duration:${dur}s;animation-delay:-${dl}s"><g transform="translate(0 ${y}) scale(${s})"><g class="flap"><path d="M-18 2 q9 -12 18 -2 q9 -10 18 2" stroke="#2c2c4a" stroke-width="3.2" fill="none" stroke-linecap="round"/></g></g></g>`}
-function karma(){return `<g class="wind"><g class="windbody"><image href="karma.png" x="-62" y="-62" width="124" height="124"/></g><text x="0" y="74" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="15" fill="#fff" stroke="#6a5acd" stroke-width="3" paint-order="stroke">Karmakarış</text></g>`}
+function karma(){return `<g class="wind"><g class="windbody"><image class="kimg" href="f/karma_m0.webp" x="-62" y="-62" width="124" height="124"/></g><text x="0" y="74" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="15" fill="#fff" stroke="#6a5acd" stroke-width="3" paint-order="stroke">Karmakarış</text></g>`}
 function bfly(c,y,dur,dl){return `<g class="fly" style="animation-duration:${dur}s;animation-delay:-${dl}s"><g transform="translate(0 ${y}) scale(1.7)"><g class="flap"><path d="M0 0 C-10 -14 -16 -6 -12 0 C-16 6 -8 10 0 2z" fill="${c}"/><path d="M0 0 C10 -14 16 -6 12 0 C16 6 8 10 0 2z" fill="${c}"/><circle cx="-8" cy="-4" r="2" fill="#fff" opacity=".7"/><circle cx="8" cy="-4" r="2" fill="#fff" opacity=".7"/></g><rect x="-1.3" y="-6" width="2.6" height="12" rx="1.3" fill="#2c2c4a"/></g></g>`}
 function fox(free){return `<g transform="translate(962 572)"><g class="${free?'bob':''}"><image href="tini.png" x="-34" y="-44" width="68" height="68"/></g>
  ${free?'<path class="twinkle" d="M-30 -44 c-4 -6 -12 0 -6 6 l6 6 l6 -6 c6 -6 -2 -12 -6 -6z" fill="#ff5c8a"/>':'<g class="bob"><circle cx="0" cy="-10" r="38" fill="#b3e5fc" opacity=".35" stroke="#e1f5fe" stroke-width="3"/><path d="M-24 -26 q8 -12 20 -14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>'}
@@ -1183,16 +1194,16 @@ function renderTask(el,task,lock,done){
   const draw=()=>{
    const bc=["#e57373","#4db6ac","#7986cb"];
    el.innerHTML=head+`<p class="muted" style="margin:0 0 8px">Havada uçuşan kutulardan birine, sonra doğru sepete dokun (ya da sürükle).</p>
-   <div class="sky">${task.items.map((it,i)=>placed.includes(i)?'':`<button class="chip ${sel===i?'sel':''}" draggable="true" data-i="${i}" style="--t:${(2.4+(i%4)*.5).toFixed(2)}s">${esc(it[0])}</button>`).join('')}</div>
+   <div class="sky">${task.items.map((it,i)=>placed.includes(i)?'':`<button class="sch ${sel===i?'sel':''}" draggable="true" data-i="${i}" style="--t:${(2.4+(i%4)*.5).toFixed(2)}s">${esc(it[0])}</button>`).join('')}</div>
    <div class="baskets" style="--n:${task.bins.length}">${task.bins.map((b,j)=>`<div class="basket" data-j="${j}" tabindex="0" role="button" style="border-color:${bc[j%3]}"><span class="cnt">${placed.filter(i=>task.items[i][1]===j).length}</span>${placed.filter(i=>task.items[i][1]===j).map(i=>`<span class="got">${esc(task.items[i][0].length>34?task.items[i][0].slice(0,32)+'…':task.items[i][0])}</span>`).join('')}${esc(b)}</div>`).join('')}</div>`;
    const drop=(i,j)=>{
-     const chip=el.querySelector(`.chip[data-i="${i}"]`), bk=el.querySelector(`.basket[data-j="${j}"]`);
+     const chip=el.querySelector(`.sch[data-i="${i}"]`), bk=el.querySelector(`.basket[data-j="${j}"]`);
      if(task.items[i][1]===j){ sfx('magic'); placed.push(i); sel=null;
        if(chip){chip.style.transition='all .4s';chip.style.opacity='0';chip.style.transform='scale(.3) translateY(60px)'}
        setTimeout(()=>{ if(placed.length===N){ draw(); done(true,{ok:placed}) } else draw()},380);
      } else { if(chip)chip.classList.add('bad'); bk.classList.add('bad'); sfx('wrong'); setTimeout(()=>done(false,{ok:placed}),650) }
    };
-   el.querySelectorAll('.chip').forEach(c=>{const i=+c.dataset.i; c.onclick=()=>{sel=sel===i?null:i;sfx('click');draw()}; c.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i))});
+   el.querySelectorAll('.sch').forEach(c=>{const i=+c.dataset.i; c.onclick=()=>{sel=sel===i?null:i;sfx('click');draw()}; c.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i))});
    el.querySelectorAll('.basket').forEach(b=>{const j=+b.dataset.j;
      b.onclick=()=>{ if(sel!==null) drop(sel,j) };
      b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&sel!==null)drop(sel,j)};
@@ -1469,7 +1480,7 @@ function karmaMock(done){
  if(mockOn){done();return} mockOn=true; stopSpeak();
  const t=pick(MOCK);
  const ov=document.createElement('div'); ov.id='mock';
- ov.innerHTML=`<div class="mgust">${[...Array(8)].map((_,i)=>`<i style="top:${8+i*12}%;animation-delay:${(i*.07).toFixed(2)}s"></i>`).join('')}</div><div class="mk"><img src="karma.png" alt=""><p>${esc(t)}</p></div><button class="kskip" id="mskip">Geç</button>`;
+ ov.innerHTML=`<div class="mgust">${[...Array(8)].map((_,i)=>`<i style="top:${8+i*12}%;animation-delay:${(i*.07).toFixed(2)}s"></i>`).join('')}</div><div class="mk"><img class="kimg" src="f/karma_m0.webp" alt=""><p>${esc(t)}</p></div><button class="kskip" id="mskip">Geç</button>`;
  document.body.appendChild(ov); sfx('whoosh');
  let ended=false; const fin=()=>{ if(ended) return; ended=true; stopSpeak(); ov.classList.add('out'); setTimeout(()=>{ov.remove();mockOn=false;done()},350) };
  document.getElementById('mskip').onclick=fin; ov.onclick=fin;
@@ -1489,7 +1500,7 @@ function karmaAttack(done){
  const ov=document.createElement('div'); ov.id='karma';
  ov.innerHTML=`<div class="kstorm">${[...Array(14)].map((_,i)=>`<i style="top:${(i*37)%100}%;animation-delay:-${(i*.23).toFixed(2)}s;animation-duration:${(1.1+(i%4)*.3).toFixed(2)}s"></i>`).join('')}</div>
   <div class="kpages">${[...Array(8)].map((_,i)=>`<b style="top:${10+(i*11)%80}%;animation-delay:${(i*.18).toFixed(2)}s"></b>`).join('')}</div>
-  <div class="kbody"><img src="karma.png" alt="Karmakarış"></div>
+  <div class="kbody"><img class="kimg" src="f/karma_m0.webp" alt="Karmakarış"></div>
   <div class="kbub" id="kbub"></div>
   <div class="kowl" hidden>${owl('angry')}<p class="kob" id="kob"></p></div>
   <button class="kskip" id="kgo">Geç</button>`;
@@ -1506,11 +1517,30 @@ function karmaAttack(done){
  
 }
 
+
+/* Karmakarış canlı: ağız (konuşurken) + göz kırpma */
+const KF=n=>`f/karma_${n}.webp`;
+["m0","m1","m2","m0b","m1b","m2b"].forEach(n=>{const i=new Image();i.src=KF(n)});
+let kBlinkUntil=0,kNext=performance.now()+1800,kStep=0;
+setInterval(()=>{
+ const imgs=document.querySelectorAll('.kimg'); if(!imgs.length) return;
+ const now=performance.now();
+ if(now>kNext){kBlinkUntil=now+170;kNext=now+1800+Math.random()*2200}
+ const bl=now<kBlinkUntil; kStep++;
+ imgs.forEach(im=>{
+  const talk=!!im.closest('#karma.talking,#mock.laugh');
+  const m=talk?[0,1,2,1,2,0,1,2][kStep%8]:0;
+  const src=KF('m'+m+(bl?'b':''));
+  if(im.tagName.toLowerCase()==='image'){ if(im.getAttribute('href')!==src) im.setAttribute('href',src) } else if(!im.src.endsWith(src)) im.src=src;
+ });
+},105);
+
 /* ===================== BAŞLAT ===================== */
 function boot(){ intro(route) }
 function route(){ if(!G.name) start(); else if(G.cur&&G.cur.week===ACIK_HAFTA&&!G.cur.end&&(G.cur.res.length||G.cur.att>1)) valley(true); else saga(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
 setTimeout(()=>{wipeOK=true},1500);
+{const d=document.getElementById('dust'); if(d) for(let i=0;i<22;i++){const e=document.createElement('i'); e.style.left=(Math.random()*100)+'vw'; e.style.setProperty('--d',(11+Math.random()*10).toFixed(1)+'s'); e.style.setProperty('--w',(-Math.random()*14).toFixed(1)+'s'); e.style.setProperty('--sx',((Math.random()-.5)*80).toFixed(0)+'px'); d.appendChild(e)}}
 }
 </script>
 </body>
