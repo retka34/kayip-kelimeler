@@ -359,6 +359,60 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 .conf{position:fixed;top:-20px;width:10px;height:14px;z-index:60;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
+
+/* ===== mini oyun görünümleri ===== */
+.arena{position:relative;height:360px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#fff9d9,#cdeaff 60%,#a9d6f5);border:3px solid #fff;box-shadow:inset 0 0 40px #ffffffaa,0 4px 0 var(--line);touch-action:manipulation}
+.arena .fw{position:absolute;padding:10px 16px;border-radius:999px;font-weight:800;font-size:18px;background:#fff;border:3px solid var(--sea);color:var(--deep);box-shadow:0 4px 0 #0002;animation:drift var(--t,5s) ease-in-out infinite alternate;cursor:pointer;white-space:nowrap;transition:transform .35s,opacity .35s,left .6s,top .6s}
+.arena .fw.sel{background:#ffe27a;border-color:#f4a000;transform:scale(1.18);z-index:5}
+.arena .fw.bad{animation:shk .4s;background:#ffd0d0;border-color:#e53935}
+.arena .fw.gone{opacity:0;transform:scale(.2)}
+@keyframes drift{from{transform:translate(calc(var(--dx,8px)*-1),calc(var(--dy,6px)*-1))}to{transform:translate(var(--dx,8px),var(--dy,6px))}}
+@keyframes shk{0%,100%{translate:0}25%{translate:-8px}75%{translate:8px}}
+.catcher{position:absolute;width:86px;height:86px;object-fit:contain;right:10px;bottom:6px;transition:left .55s cubic-bezier(.5,0,.3,1),top .55s cubic-bezier(.5,0,.3,1);z-index:6;pointer-events:none;filter:drop-shadow(0 4px 4px #0004)}
+.catcher.fly{animation:flap .25s ease-in-out infinite alternate}
+@keyframes flap{from{rotate:-6deg}to{rotate:6deg}}
+.donechips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.donechips span{background:#c8f0c9;border:2px solid #4caf50;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.sky{position:relative;min-height:230px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:flex-start;padding:14px;border-radius:22px;background:linear-gradient(#bfe6ff,#fff5d6);border:3px solid #fff;box-shadow:0 4px 0 var(--line)}
+.chip{padding:10px 16px;border-radius:18px;background:#fff;border:3px solid var(--sea);font-weight:700;font-size:17px;cursor:grab;box-shadow:0 4px 0 #0002;animation:bob var(--t,3s) ease-in-out infinite alternate;max-width:100%;text-align:left}
+.chip.sel{background:#ffe27a;border-color:#f4a000;transform:scale(1.07)}
+.chip.bad{animation:shk .4s;background:#ffd0d0}
+.chip.gone{display:none}
+@keyframes bob{from{translate:0 -4px}to{translate:0 5px}}
+.baskets{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;margin-top:14px}
+.basket{position:relative;min-height:96px;border-radius:10px 10px 26px 26px;border:4px solid #8d5a2b;background:repeating-linear-gradient(90deg,#d9a566 0 14px,#c68f4e 14px 28px);color:#4a2a08;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px;box-shadow:0 5px 0 #8d5a2b66;cursor:pointer;text-align:center}
+.basket:hover,.basket.over{filter:brightness(1.1);transform:translateY(-3px)}
+.basket.bad{animation:shk .4s;border-color:#e53935}
+.basket small{display:block;font-weight:700;font-size:13px;margin-top:4px;line-height:1.25}
+.basket .cnt{position:absolute;top:-14px;right:10px;background:#43a047;color:#fff;border-radius:999px;min-width:30px;height:30px;display:grid;place-items:center;font-size:15px}
+.basket .got{font-weight:700;font-size:13px;line-height:1.25;background:#fff8;border-radius:10px;padding:2px 8px;margin-bottom:4px}
+.bals{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:22px 8px 8px;border-radius:22px;background:linear-gradient(#cdeaff,#fff5d6);border:3px solid #fff;box-shadow:0 4px 0 var(--line)}
+.bal{position:relative;min-width:128px;padding:20px 22px 24px;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;font-weight:900;font-size:18px;color:#fff;text-align:center;animation:bob var(--t,2.6s) ease-in-out infinite alternate;cursor:pointer;box-shadow:inset -8px -10px 0 #0002,0 4px 0 #0002;border:none}
+.bal::after{content:"";position:absolute;left:50%;bottom:-26px;width:2px;height:26px;background:#6b6b6b}
+.bal b{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.bal.pop{animation:pop .35s forwards}
+.bal.ok{animation:none;transform:translateY(-14px) scale(1.12);box-shadow:0 0 0 6px #fff8,0 0 24px #ffe27a}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+.clouds{display:grid;gap:14px;padding:6px 0}
+.cloud{position:relative;text-align:left;padding:14px 22px;border-radius:40px;background:#fff;border:3px solid #cfe6f7;font-weight:700;font-size:18px;box-shadow:0 5px 0 #b9d9ef,0 0 18px #fff;animation:bob var(--t,3.2s) ease-in-out infinite alternate;display:flex;gap:12px;align-items:center;cursor:pointer}
+.cloud b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center}
+.cloud:hover{border-color:var(--sea)}
+.cloud.off{opacity:.3;pointer-events:none;text-decoration:line-through}
+.cloud.ok{background:#d9f7d9;border-color:#4caf50}.cloud.no{background:#ffd9d9;border-color:#e53935;animation:shk .4s}
+.planks{display:grid;gap:12px;padding:6px 0}
+.plank{position:relative;text-align:left;padding:14px 20px 14px 56px;border-radius:8px;border:3px solid #6d4320;background:repeating-linear-gradient(0deg,#c58b4c 0 9px,#b5793c 9px 11px);color:#2b1704;font-weight:800;font-size:18px;box-shadow:0 5px 0 #6d432088;cursor:pointer;transition:transform .2s}
+.plank::before,.plank::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#4a2a08;margin-top:-4px}
+.plank::before{left:10px}.plank::after{right:10px}
+.plank b{position:absolute;left:24px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:#fff;color:#6d4320;display:grid;place-items:center;font-size:15px}
+.plank:hover{transform:translateX(6px)}
+.plank.off{opacity:.3;pointer-events:none;text-decoration:line-through}
+.plank.ok{background:repeating-linear-gradient(0deg,#8bd16e 0 9px,#74bb58 9px 11px);border-color:#2e7d32}
+.plank.no{animation:shk .4s;filter:hue-rotate(-40deg) saturate(1.6)}
+.scroll{background:#fff8e1;border:3px solid #e0c98a;border-radius:18px;padding:12px;display:grid;gap:10px}
+.fs{padding:12px 16px;border-radius:14px;background:#fffdf2;border:2px dashed #e0c98a;font-weight:600;font-size:18px;line-height:1.45;cursor:pointer;text-align:left}
+.fs:hover{background:#fff3c4}.fs.ok{background:#c8f0c9;border:2px solid #4caf50}.fs.no{background:#ffd0d0;border-color:#e53935;animation:shk .4s}.fs.off{opacity:.35;pointer-events:none}
+.sent.hunt .w{cursor:zoom-in}
+@media(max-width:600px){.arena{height:420px}.bal{min-width:110px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -407,7 +461,8 @@ const WEEKS = [
 /* ===================== KONULAR ===================== */
 const TOP = {
  deyim:{ad:"Deyimler ve bağlamdan anlam"}, es:{ad:"Eş anlamlı sözcükler"}, duygu:{ad:"Olumlu ve olumsuz duygular"}, unsur:{ad:"Hikâye unsurları"},
- derin:{ad:"Derin anlam (hikâyenin mesajı)"}, bag:{ad:"Bağlantı ifadeleri"}, dede:{ad:"de / da bağlacının yazımı"}, nok:{ad:"Nokta, soru ve ünlem işareti"}, buyuk:{ad:"Özel adların yazımı"}
+ derin:{ad:"Derin anlam (hikâyenin mesajı)"}, bag:{ad:"Bağlantı ifadeleri"}, dede:{ad:"de / da bağlacının yazımı"}, nok:{ad:"Nokta, soru ve ünlem işareti"}, buyuk:{ad:"Özel adların yazımı"},
+ sifat:{ad:"İsmi niteleyen ve belirten sözcükler"}, bolum:{ad:"Metnin bölümleri (giriş-gelişme-sonuç)"}, yuzey:{ad:"Yüzey anlam (metinde doğrudan verilen bilgi)"}
 };
 
 /* tahta yardımcıları */
@@ -475,6 +530,27 @@ const LESSON = {
   ["Ünlem işareti; korku, sevinç, şaşırma gibi duyguları anlatan sözlerin sonuna konur: Eyvah! Yaşasın!", E(`Eyvah${M("!",.8)} Kedimiz kayboldu.`,0)+E(`Yaşasın${M("!",1.6)} Tatil başladı.`,1)],
   ["Hatırla: Duygu ünlemle, soru soru işaretiyle, bitmiş cümle noktayla biter. Haydi alıştırma!", CH(["Duygu → !","Soru → ?","Bitmiş cümle → ."],.3)]
  ],
+ sifat:[
+  ["Bir ismin önüne gelip ona yeni bir bilgi katan sözcükler vardır. Bazıları ismin nasıl olduğunu söyler, bazıları hangisi ya da kaç tane olduğunu.", BIG("güzel çiçek · bu çiçek · iki çiçek")+E("Üçü de “çiçek”i anlatıyor ama farklı şekilde!",.8)],
+  ["İsmi niteleyen sözcükler, ismin nasıl olduğunu anlatır: renk, biçim, huy, durum. Sorusu “nasıl bir?” sorusudur.", E(`${M("kırmızı",.8)} elma → nasıl bir elma?`,0)+E(`${M("cesur",1.6)} asker → nasıl bir asker?`,1.2)+E("Niteleyen: nasıl?",2.2)],
+  ["İsmi belirten sözcükler ise ismi göstererek ya da sayarak belirler. Sorusu “hangi? kaç? hangisi?” sorularıdır. İşaret: bu, şu, o. Sayı: bir, iki, üç. Belgisiz: bazı, her, birkaç.", E(`${M("bu",.8)} elma → hangi elma?`,0)+E(`${M("üç",1.6)} elma → kaç elma?`,1.2)+E(`${M("bazı",2.4)} elmalar → kaç / hangi elmalar?`,2.2)],
+  ["Yöntem: İsmin önündeki sözcüğe sor. “Nasıl bir?” cevabı alıyorsan niteler. “Hangi? Kaç?” cevabı alıyorsan belirtir. Tek cümlede ikisi birlikte olabilir: Bu üç küçük kedi.", E(`${M("Bu",.6)} ${M("üç",1.2)} ${M("küçük",1.8)} kedi`,0)+E("bu → belirtir · üç → belirtir · küçük → niteler",2.4)],
+  ["Hatırla: Nasıl bir? → niteler. Hangi? Kaç? → belirtir. Haydi alıştırma!", CH(["nasıl? → niteler","hangi? kaç? → belirtir"],.3)]
+ ],
+ bolum:[
+  ["Her hikâyenin bir yolculuğu vardır: başlangıç, ortası ve sonu. Buna metnin bölümleri diyoruz.", BIG("Giriş · Gelişme · Sonuç")],
+  ["Giriş, olayın başladığı yerdir. Kişiler, yer ve zaman tanıtılır ve ilk olay verilir.", E("Dün okuldan çıkınca yağmura yakalandım.",0)+E("Giriş: olay başlıyor",1.2)],
+  ["Gelişme, olayın ilerlediği ve heyecanın arttığı yerdir. Sorunlar, denemeler burada yaşanır.", E("Koşmaya başladım… Hasan Amca arabasını durdurdu.",0)+E("Gelişme: olay ilerliyor",1.4)],
+  ["Sonuç, olayın bittiği ve çoğu zaman bir sonuca ya da derse varıldığı yerdir.", E("Komşuluğun değerini bir kez daha anladım.",0)+E("Sonuç: olay bitiyor",1.4)],
+  ["Hatırla: Nasıl başladı? → giriş. Nasıl ilerledi? → gelişme. Nasıl bitti, ne öğrendik? → sonuç. Haydi alıştırma!", CH(["giriş","gelişme","sonuç"],.3)]
+ ],
+ yuzey:[
+  ["Bir metni anlamanın ilk basamağı, metinde açıkça yazılanı bulmaktır. Buna yüzey anlam denir.", BIG("Yüzey anlam")+E("Metinde aynen yazan bilgi",.8)],
+  ["Mert üç saat bekledi ama balık tutamadı. Bu bilgi metinde aynen yazıyor; yani yüzey anlamdır.", E(`Mert ${M("üç saat bekledi",.8)} ama ${M("balık tutamadı",1.6)}.`,0)+E("Metinde var → yüzey anlam",2.4)],
+  ["“Mert üzgündü” gibi bir bilgi ise metinde yazmıyorsa, ipuçlarından yaptığımız bir yorumdur. Bu yorum derin anlama girer.", E("“Mert üzgündü.” → metinde yok",0)+E("İpuçlarından yorum → derin anlam",1.4)],
+  ["Yöntem: Seçenekteki bilgiyi metinde parmağınla ara. Aynen ya da hemen hemen aynı yazıyorsa yüzey anlamdır. Bulamıyorsan o, yorumdur.", CH(["metinde var → yüzey","metinde yok → yorum"],.3)],
+  ["Hatırla: Yüzey anlam metinde yazandır. Yorum için tahmin gerekir. Haydi alıştırma!", CH(["Ara","Bul","Doğrula"],.3)]
+ ],
  buyuk:[
   ["Özel adlar; kişilere, şehirlere, ülkelere ve hayvanlara verilen adlardır. Her zaman büyük harfle başlar.", BIG("Özel adlar")+CH(["Mustafa","Selanik","Türkiye","Pamuk (kedi)"],.5)],
   ["Özel ad cümlenin ortasında olsa bile büyük harfle başlar: Annemle İzmir'e gittik.", E(`Annemle ${M("İ",.8)}zmir'e gittik.`,0)],
@@ -501,73 +577,81 @@ const EX = {
    ["“Kardeşim de geldi.” cümlesinden “de” çıkarılınca ne olur?",["Anlam bozulmaz, bu yüzden ayrı yazılır.","Anlam bozulur, bu yüzden bitişik yazılır.","Cümle soru cümlesi olur."]],["Hangisinde “da” bir ektir ve bitişik yazılır?",["Çanta odada kaldı.","Ali de geldi.","Biz de güldük."]],["Hangisi doğru yazılmıştır?",["Babam da çok sevindi.","Babamda çok sevindi.","Babam-da çok sevindi."]]],
  nok:[["Soru cümlesinin sonuna hangi işaret konur?",["Soru işareti (?)","Nokta (.)","Ünlem (!)"]],["Korku, sevinç gibi duyguları anlatan sözlerin sonuna ne konur?",["Ünlem (!)","Soru işareti (?)","Nokta (.)"]],["“Eyvah___ Süt taştı.” Boşluğa hangisi gelir?",["Ünlem (!)","Soru işareti (?)","Virgül (,)"]],
    ["Hangisinde noktalama doğrudur?",["Yaşasın! Tatil başladı.","Yaşasın? Tatil başladı!","Yaşasın. Tatil başladı?"]],["“Bize gelecek misin” cümlesinin sonuna ne konur?",["Soru işareti (?)","Nokta (.)","Ünlem (!)"]],["Tamamlanmış bir cümlenin sonuna ne konur?",["Nokta (.)","Ünlem (!)","Soru işareti (?)"]]],
+ sifat:[["“Kırmızı elma” tamlamasında “kırmızı” ne yapar?",["niteler","belirtir","bağlar"]],["“Üç kitap” tamlamasında “üç” ne yapar?",["belirtir","niteler","bağlar"]],["Hangisi ismi niteleyen sözcüktür?",["güzel","bu","iki"]],
+   ["Hangisi ismi belirten sözcüktür?",["şu","tatlı","büyük"]],["“Nasıl bir?” sorusunun cevabı hangisidir?",["niteleyen sözcük","belirten sözcük","bağlaç"]],["“Bazı çocuklar” tamlamasında “bazı” ne yapar?",["belirtir","niteler","bağlar"]]],
+ bolum:[["Olayın başladığı, kişi ve yerin tanıtıldığı bölüm hangisidir?",["giriş","gelişme","sonuç"]],["Olayın ilerlediği ve sorunların yaşandığı bölüm hangisidir?",["gelişme","giriş","sonuç"]],["Olayın bittiği ve ders çıkarılan bölüm hangisidir?",["sonuç","giriş","gelişme"]],
+   ["“Bir sabah ormanda yürüyen Aslı, bir ses duydu.” cümlesi hangi bölümde olur?",["giriş","gelişme","sonuç"]],["“Böylece dostluğun değerini öğrendi.” cümlesi hangi bölümde olur?",["sonuç","giriş","gelişme"]],["Metnin bölümleri hangi sırayla gelir?",["giriş, gelişme, sonuç","sonuç, giriş, gelişme","gelişme, sonuç, giriş"]]],
+ yuzey:[["Yüzey anlam nedir?",["metinde açıkça yazan bilgi","ipuçlarından yapılan yorum","metnin dersi"]],["“Ali yağmurda ıslandı.” metinde yazıyorsa bu bilgi neyi gösterir?",["yüzey anlamı","derin anlamı","hiçbirini"]],["“Ali üşümüş olmalı.” bilgisi metinde yoksa bu ne olur?",["yorum","yüzey anlam","metnin başlığı"]],
+   ["Yüzey anlamı bulmak için ne yaparız?",["metinde ararız","tahmin yürütürüz","başlığa bakarız"]],["“Ece kitabı bitirdi.” metinde yazıyor. Bu bilgi neyi gösterir?",["yüzey anlamı","derin anlamı","yorumu"]],["Hangisi yüzey anlama örnektir?",["Metinde aynen yazan cümle","Yazarın dersi","Okurun tahmini"]]],
  buyuk:[["Hangisi doğru yazılmıştır?",["Selanik'e gittik.","selanik'e gittik.","Selanike gittik."]],["Hangisinde büyük harf yanlış kullanılmıştır?",["Kedimizin adı pamuk.","Ayşe okula gitti.","Türkiye çok güzel."]],["Hangisi doğru yazılmıştır?",["Ankara'da yaşıyoruz.","Ankarada yaşıyoruz.","ankara'da yaşıyoruz."]],
    ["Hangisi bir özel addır?",["Trabzon","şehir","deniz"]],["Özel adlara gelen ekleri ayırmak için ne kullanılır?",["kesme işareti (')","virgül (,)","nokta (.)"]],["“Dedem ___ yaşıyor.” Boşluğa hangisi doğru yazılır?",["Bursa'da","bursa'da","Bursada"]]]
 };
 
 /* ===================== 13. HAFTA SORULARI ===================== */
 const P_ELA = "Pazar sabahı Ela, parkta salıncakta sallanırken ağaçta mahsur kalmış küçük bir kedi gördü. Hemen bekçi amcaya haber verdi. Kedi kurtarılınca Ela'nın yüzü güldü.";
+const P_DEN = "Kış tatilinin ilk cumartesisi Deniz, dedesiyle birlikte Karadeniz'deki köy evine gitti. Akşam yemeğinden sonra şömine başında oturup dedesinin eski hikâyelerini dinlediler. Gece yarısına doğru elektrikler kesilince Deniz hiç korkmadı; çünkü dedesi mumları yakıp ona yeni bir masal anlatmaya başladı. Sabah uyandıklarında pencereden kar yağdığını gördüler.";
+const P_AGAC = "Bahçenin köşesindeki küçük ağaç, kendisinin diğer ağaçlar kadar uzun ve gösterişli olmadığına hep üzülürdü. Rüzgâr onu alaya alır, uzun çınarlar gölgeleriyle onu örterdi. Bir bahar sabahı yorgun bir kuş, onun alçak dalına yuva kurdu. Fırtınalı günlerde ağaç yavruları yapraklarının arasına saklayıp korudu. Yavrular uçmayı öğrendiğinde ağaç, ilk kez kendinden memnun olduğunu fark etti.";
 const QS = [
- {t:"deyim", type:"mc", p:"Zeynep, resim yarışmasını kazandığını duyunca sevinçten havalara uçtu.", q:"“Havalara uçmak” sözü bu cümlede ne anlama gelir?", o:["Çok sevinmek","Uçağa binmek","Çok korkmak","Çok yorulmak"], a:0,
-  h:"Cümledeki ipucu sözcüklere bak: “kazandığını duyunca” ve “sevinçten”. Zeynep ne hissediyor?",
-  steps:["Zeynep gerçekten uçmaz; bu söz bir deyimdir.","İpuçları: yarışmayı kazanmış ve “sevinçten” denmiş.","Demek ki “havalara uçmak” çok sevinmek demektir: A."],
-  twin:{type:"mc", p:"Can, en sevdiği oyuncağının kırıldığını görünce gözleri doldu.", q:"“Gözleri dolmak” sözü ne anlatır?", o:["Ağlayacak gibi olmak","Gözüne toz kaçmak","Çok gülmek","Uyumak"], a:0}},
- {t:"es", type:"match", q:"Eş anlamlı duygu sözcüklerini eşleştir.", pairs:[["sevinç","neşe"],["üzüntü","keder"],["öfke","kızgınlık"],["endişe","kaygı"]],
-  h:"Eş anlamlı sözcükler aynı duyguyu anlatır. İkisini aynı cümlede yer değiştirerek dene: “Çok neşeliyim / Çok sevinçliyim.”",
-  steps:["sevinç = neşe (ikisi de mutluluk anlatır)","üzüntü = keder","öfke = kızgınlık","endişe = kaygı (bir şeyin kötü olacağından korkmak)"],
-  twin:{type:"match", q:"Eş anlamlı sözcükleri eşleştir.", pairs:[["hediye","armağan"],["cevap","yanıt"],["neşeli","şen"],["kızgın","öfkeli"]]}},
- {t:"duygu", type:"cls", q:"Her cümlede anlatılan duygu olumlu mu, olumsuz mu?", bins:["Olumlu duygu","Olumsuz duygu"], items:[["Doğum günü sürprizine çok sevindim.",0],["Kardeşim oyuncağımı kırınca öfkelendim.",1],["Karnemi görünce gururlandım.",0],["Kedimiz kaybolunca çok endişelendik.",1]],
-  h:"Önce cümledeki duygu sözcüğünü bul: sevindim, öfkelendim, gururlandım, endişelendik. Bu duygu insanı iyi mi hissettirir, kötü mü?",
-  steps:["sevinmek → iyi hissettirir → olumlu","öfkelenmek → kötü hissettirir → olumsuz","gururlanmak → iyi hissettirir → olumlu","endişelenmek → kötü hissettirir → olumsuz"],
-  twin:{type:"cls", q:"Her cümlede anlatılan duygu olumlu mu, olumsuz mu?", bins:["Olumlu duygu","Olumsuz duygu"], items:[["Arkadaşım bana sarılınca mutlu oldum.",0],["Karanlıkta yalnız kalınca korktum.",1],["Takımımız kazanınca coştuk.",0],["Sınavdan önce çok kaygılandım.",1]]}},
- {t:"unsur", type:"mc", p:P_ELA, q:"Bu hikâyenin zamanı nedir?", o:["Park","Pazar sabahı","Ela","Kedinin kurtarılması"], a:1,
-  h:"Zaman, “Ne zaman?” sorusunun cevabıdır. Hikâyedeki olay ne zaman oldu?",
-  steps:["“Ne zaman?” diye soralım.","Hikâye “Pazar sabahı…” diye başlıyor.","Park yer, Ela kişi, kedinin kurtarılması olaydır. Cevap: Pazar sabahı."],
-  twin:{type:"mc", p:"Okulun ilk günü Mert, sınıfta yeni arkadaşlarıyla tanıştı. Teneffüste hep birlikte top oynadılar.", q:"Bu hikâyenin yeri neresidir?", o:["Okulun ilk günü","Mert","Okul (sınıf ve bahçe)","Top oynamak"], a:2}},
- {t:"unsur", type:"match", p:P_ELA, q:"Hikâye unsurlarını hikâyedeki karşılıklarıyla eşleştir.", pairs:[["Kişi","Ela ve bekçi amca"],["Yer","Park"],["Zaman","Pazar sabahı"],["Olay","Ağaçta kalan kedinin kurtarılması"]],
-  h:"Her unsura bir soru sor: Kişi → Kim? Yer → Nerede? Zaman → Ne zaman? Olay → Ne oldu?",
-  steps:["Kim? → Ela ve bekçi amca (kişi)","Nerede? → Park (yer)","Ne zaman? → Pazar sabahı (zaman)","Ne oldu? → Ağaçta kalan kedi kurtarıldı (olay)"],
-  twin:{type:"match", p:"Kış tatilinde Can, dedesinin köyünde kardan adam yaptı. Akşam olunca kardan adama dedesinin eski atkısını taktılar.", q:"Hikâye unsurlarını eşleştir.", pairs:[["Kişi","Can ve dedesi"],["Yer","Dedesinin köyü"],["Zaman","Kış tatili"],["Olay","Kardan adam yapmaları"]]}},
- {t:"derin", type:"mc", p:P_ELA, q:"Bu hikâyeden çıkarılabilecek ders (derin anlam) hangisidir?", o:["Parklar pazar günü kalabalıktır.","Yardıma ihtiyacı olan canlılara yardım etmeliyiz.","Kediler ağaca tırmanamaz.","Salıncak tehlikeli bir oyuncaktır."], a:1,
-  h:"Derin anlam bir ayrıntı değildir. Kendine sor: Yazar bana Ela'nın davranışıyla ne öğretmek istiyor?",
-  steps:["Ela, zor durumdaki kediyi görüp yardım istedi.","Kedi kurtarılınca Ela mutlu oldu.","Yazarın mesajı: Yardıma ihtiyacı olanlara yardım etmeliyiz. Cevap: B."],
-  twin:{type:"mc", p:"Bora, arkadaşının kalemini kırdığında önce saklamak istedi. Sonra gidip doğruyu söyledi ve özür diledi. Arkadaşı onu hemen affetti.", q:"Bu hikâyenin derin anlamı nedir?", o:["Kalemler kolay kırılır.","Hatamızı kabul edip doğruyu söylemeliyiz.","Arkadaşlar hiç kızmaz.","Eşyalarımızı saklamalıyız."], a:1}},
- {t:"bag", type:"mc", q:"“Sınava çok çalıştım, ___ yüksek not aldım.” Boşluğa hangisi gelmelidir?", o:["ama","çünkü","bu yüzden","ya da"], a:2,
-  h:"İki parça arasındaki ilişki ne? Çok çalışmak sebep, yüksek not almak ise bunun sonucu mu?",
-  steps:["Birinci parça: çok çalıştım (sebep).","İkinci parça: yüksek not aldım (sonuç).","Sonuç bildiren bağlantı ifadesi: “bu yüzden”. Cevap: C."],
-  twin:{type:"mc", q:"“Dışarı çıkmak istedim ___ yağmur yağıyordu.” Boşluğa hangisi gelmelidir?", o:["bu yüzden","ama","sonra","ve"], a:1}},
- {t:"dede", rev:true, type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Zeynep'in sevincine *bende* ortak oldum.",
-  h:"“de” bağlacını cümleden çıkarmayı dene. Anlam bozulmuyorsa ayrı yazılmalıdır.",
-  steps:["“Zeynep'in sevincine ben ortak oldum.” anlam bozulmadı.","Demek ki “de” burada bağlaçtır ve ayrı yazılır.","Doğrusu: “ben de”. Yanlış yazılan sözcük: “bende”."],
-  twin:{type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Bu habere *kardeşimde* çok sevindi."}},
- {t:"nok", rev:true, type:"punct", q:"İşaretleri doğru kutulara yerleştir. Önce işarete, sonra kutuya dokun (ya da sürükle).", s:"Eyvah[!] Kedimiz kayboldu[.] Onu gördün mü[?]",
-  h:"“Eyvah” bir duygu (korku, telaş) anlatır. İkinci cümle bitmiş bir cümledir. Üçüncü cümle bir soru soruyor.",
-  steps:["“Eyvah” korku ve telaş bildirir → ünlem (!)","“Kedimiz kayboldu” tamamlanmış bir cümle → nokta (.)","“Onu gördün mü” bir soru → soru işareti (?)"],
-  twin:{type:"punct", q:"İşaretleri doğru kutulara yerleştir.", s:"Yaşasın[!] Yarın tatil başlıyor[.] Bize gelecek misin[?]"}},
- {t:"buyuk", rev:true, type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Mustafa, çocukken dayısının çiftliğinde çalıştı ve sonra *selanik'e* döndü.",
-  h:"Kişi ve yer adları gibi özel adlar nasıl başlar? Cümledeki yer adını bul.",
-  steps:["Cümledeki özel adlar: Mustafa ve Selanik.","Özel adlar büyük harfle başlar.","“selanik'e” küçük harfle yazılmış; doğrusu “Selanik'e”."],
-  twin:{type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Ödevimi bitirince annemle *izmir'e* gittik."}},
- {t:"duygu", type:"mc", p:"Ali, kardeşinin çizdiği resmi yanlışlıkla yırttı. Kardeşi ağlamaya başlayınca Ali başını öne eğdi ve “Keşke dikkatli olsaydım.” dedi.", q:"Ali'nin bu sırada hissettiği duygu hangisidir?", o:["Pişmanlık","Sevinç","Gurur","Heyecan"], a:0,
-  h:"Ali'nin davranışlarına ve sözüne bak: başını öne eğdi, “Keşke dikkatli olsaydım.” dedi. “Keşke” diyen biri ne hisseder?",
-  steps:["Ali bir hata yaptı: resmi yırttı.","“Keşke dikkatli olsaydım.” sözü, yaptığına üzüldüğünü gösterir.","Yaptığı bir şeye üzülmek pişmanlıktır. Cevap: A."],
-  twin:{type:"mc", p:"Elif, resim yarışmasında birinci olduğunu duyunca annesine koştu. Gözleri parlıyor, yerinde duramıyordu.", q:"Elif'in hissettiği duygu hangisidir?", o:["Sevinç","Korku","Üzüntü","Utanç"], a:0}},
- {t:"deyim", type:"mc", p:"Annem, odamın dağınıklığını görünce küplere bindi.", q:"“Küplere binmek” deyimi bu cümlede ne anlama gelir?", o:["Çok sinirlenmek","Küplerin üstüne çıkmak","Çok sevinmek","Odayı toplamak"], a:0,
-  h:"Annem gerçekten küplerin üstüne çıkmaz. Dağınık bir odayı gören bir anne ne hisseder?",
-  steps:["“Küplere binmek” bir deyimdir, gerçek anlamıyla kullanılmaz.","İpucu: Anne, dağınık odayı görmüş.","Dağınıklığı gören anne çok sinirlenir. Cevap: A."],
-  twin:{type:"mc", p:"Babam, kardeşimin doğduğu haberini alınca ağzı kulaklarına vardı.", q:"“Ağzı kulaklarına varmak” deyimi ne anlama gelir?", o:["Çok sevinmek","Çok kızmak","Çok korkmak","Çok acıkmak"], a:0}},
- {t:"es", type:"mc", q:"“Kaygı” sözcüğünün eş anlamlısı hangisidir?", o:["Endişe","Neşe","Cesaret","Merak"], a:0,
-  h:"Eş anlamlı sözcük aynı anlamı taşır. “Sınavdan önce kaygılandım.” cümlesinde “kaygı” yerine hangisini koyabilirsin?",
-  steps:["“Kaygı”, bir şeyin kötü olacağından korkmaktır.","Bu anlama en yakın sözcük “endişe”dir.","“Sınavdan önce endişelendim.” anlam değişmedi. Cevap: A."],
-  twin:{type:"mc", q:"“Öfke” sözcüğünün eş anlamlısı hangisidir?", o:["Kızgınlık","Sevgi","Huzur","Şaşkınlık"], a:0}},
- {t:"bag", type:"mc", q:"“Ödevimi bitirdim, ___ arkadaşlarımla oyun oynadım.” Boşluğa hangisi gelmelidir?", o:["sonra","ama","çünkü","ya da"], a:0,
-  h:"İki olay hangi sırayla oldu? Önce ödev bitti, ardından oyun oynandı. Sıra bildiren ifade hangisi?",
-  steps:["Birinci olay: ödevimi bitirdim.","İkinci olay: oyun oynadım. Bu olay birinciden sonra oldu.","Zaman sırası bildiren bağlantı ifadesi: “sonra”. Cevap: A."],
-  twin:{type:"mc", q:"“Okula geç kaldım ___ otobüsü kaçırdım.” Boşluğa hangisi gelmelidir?", o:["çünkü","ama","sonra","ya da"], a:0}},
- {t:"dede", rev:true, type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Okulun gösterisinde *bizde* bir şarkı söyledik.",
-  h:"“de” bağlacını cümleden çıkarmayı dene: “Okulun gösterisinde biz bir şarkı söyledik.” Anlam bozuldu mu?",
-  steps:["“de”yi çıkarınca cümle hâlâ anlamlı: “…biz bir şarkı söyledik.”","Demek ki buradaki “de” bağlaçtır ve ayrı yazılır.","Doğrusu: “biz de”. Yanlış yazılan sözcük: “bizde”."],
-  twin:{type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Akşam yemeğine *teyzemde* geldi."}}
+  {t:"deyim", type:"mc", p:"Kardeşim sınav sonuçlarını beklerken iki gündür düzgün yemek yememiş, sürekli odada dolaşıp bir türlü yerinde duramamıştı. Annem ona sakin olmasını söyledikçe o daha da huzursuzlaşıyordu. Sonuçlar açıklanınca yüzü güldü, derin bir nefes aldı; sanki üstünden büyük bir yük kalkmıştı.", q:"Parçadaki “üstünden büyük bir yük kalkmak” sözü hangi anlamda kullanılmıştır?", o:["Çok yorulmak","Endişelenmek","Rahatlamak","Sorumluluk almak"], a:2,
+   h:"Önce kardeşin sonuç gelmeden önceki hâline, sonra sonuç gelince değişen hâline bak. Endişe bitince insan ne hisseder?",
+   steps:["Sonuç gelmeden önce: yerinde duramıyor, yani endişeli.","Sonuç gelince: yüzü güldü, endişesi bitti.","Endişe bitince “üstünden yük kalkar”; yani rahatlar. Cevap: C."],
+   twin:{type:"mc", p:"Defne sahneye çıkmadan önce çok heyecanlıydı. Oyun başarıyla bitince içi içine sığmadı; herkese koşup sarıldı.", q:"“İçi içine sığmamak” sözü bu parçada ne anlatır?", o:["Çok heyecanlı ve sevinçli olmak","Karnı doymak","Utanıp saklanmak","Korkudan titremek"], a:0}},
+  {t:"es", type:"match", q:"Eş anlamlı sözcükleri eşleştir.", pairs:[["endişe","tasa"],["öfke","hiddet"],["keder","gam"],["mutluluk","saadet"]],
+   h:"Bilmediğin sözcüğü cümle içinde dene. “Çok tasalandım” dediğinde hangi duyguyu anlatıyorsun?",
+   steps:["endişe = tasa (kötü bir şey olacak diye düşünmek)","öfke = hiddet (çok kızmak)","keder = gam (derin üzüntü)","mutluluk = saadet (çok iyi hissetmek)"],
+   twin:{type:"match", q:"Eş anlamlı sözcükleri eşleştir.", pairs:[["heyecan","coşku"],["huzur","rahatlık"],["acı","ıstırap"],["neşeli","şen"]]}},
+  {t:"duygu", type:"cls", q:"Duygu sözcüğü doğrudan yazılmamış. Davranışlardan duyguyu çıkar: Her cümledeki duygu olumlu mu, olumsuz mu?", bins:["Olumlu duygu","Olumsuz duygu"], items:[["Mehmet notunu görünce gözleri parladı ve sınıfa koşarak girdi.",0],["Ayşe, arkadaşı onu aramayınca saatlerce telefona baktı, sonra odasına çekildi.",1],["Hasan, kaybolan köpeğini bulunca rahat bir nefes aldı.",0],["Ece yarışmayı son saniyede kaybedince gözyaşlarını tutamadı.",1],["Kerem, sürpriz partiyi fark edince bir anda kahkahayı bastı.",0]],
+   h:"Kişinin yaptığı harekete bak: gözlerin parlaması, rahat nefes almak neyi gösterir? Odaya çekilmek, gözyaşı neyi gösterir?",
+   steps:["Gözleri parlamak, koşmak → sevinç (olumlu)","Telefona bakıp odaya çekilmek → kırgınlık (olumsuz)","Rahat nefes almak → rahatlama (olumlu)","Gözyaşını tutamamak → üzüntü (olumsuz)","Kahkaha atmak → mutluluk (olumlu)"],
+   twin:{type:"cls", q:"Davranışlardan duyguyu çıkar: Her cümledeki duygu olumlu mu, olumsuz mu?", bins:["Olumlu duygu","Olumsuz duygu"], items:[["Ali, dedesini görünce koşup sımsıkı sarıldı.",0],["Zeynep, karnesini saklayıp kimseyle konuşmadı.",1],["Takım kazanınca herkes birbirine sarılıp zıpladı.",0],["Mert, arkadaşları onu oyuna almayınca başını önüne eğdi.",1],["Elif, kütüphanede aradığı kitabı bulunca gülümsedi.",0]]}},
+  {t:"unsur", type:"mc", p:P_DEN, q:"Elektriklerin kesilmesi olayı hikâyenin hangi zamanında gerçekleşir?", o:["Kış tatilinin ilk cumartesisi sabahı","Akşam yemeğinden hemen önce","Gece yarısına doğru","Akşam yemeğinden sonra, hikâyeler dinlenirken"], a:2,
+   h:"Seçeneklerin hepsi zaman bildiriyor; o yüzden metinde “elektrikler kesilince” sözünün hemen yanındaki zaman ifadesini bul.",
+   steps:["“Kış tatilinin ilk cumartesisi”: Deniz'in köye gittiği zaman.","“Akşam yemeğinden sonra”: şömine başında hikâye dinledikleri zaman, elektrik henüz kesilmedi.","“Gece yarısına doğru elektrikler kesilince…” cümlesi olayın zamanını verir. Cevap: C."],
+   twin:{type:"mc", p:"Bir yaz akşamı Selin, kuzenleriyle dedesinin köydeki bahçesinde fener yakıp saklambaç oynadı. Gece yarısı yıldızlar çıkınca bahçedeki hasırın üstüne uzanıp gökyüzünü izlediler. Dedesi içerideki sofradan onlara kavun gönderdi.", q:"Bu hikâyedeki olayların asıl geçtiği yer neresidir?", o:["Dedesinin köydeki bahçesi","Selin'in şehirdeki evinin balkonu","Köy okulunun bahçesi","Dedesinin tarlasının kenarındaki dere"], a:0}},
+  {t:"sifat", type:"cls", q:"Her ad tamlamasındaki ilk sözcük ismi niteliyor mu (nasıl?), yoksa belirtiyor mu (hangi? kaç?)?", bins:["Niteler (nasıl?)","Belirtir (hangi? kaç?)"], items:[["cesur asker",0],["üç asker",1],["bu kitap",1],["kalın kitap",0],["bazı çocuklar",1],["neşeli çocuklar",0]],
+   h:"İsmin önündeki sözcüğe şu soruları sor: “nasıl bir?” cevabı veriyorsa niteler; “hangi?, kaç tane?, hangisi?” cevabı veriyorsa belirtir.",
+   steps:["cesur asker → nasıl bir asker? cesur → niteler","üç asker → kaç asker? üç → belirtir (sayı)","bu kitap → hangi kitap? bu → belirtir (işaret)","kalın kitap → nasıl bir kitap? kalın → niteler","bazı çocuklar → kaç / hangi çocuklar? bazı → belirtir","neşeli çocuklar → nasıl çocuklar? neşeli → niteler"],
+   twin:{type:"cls", q:"Her ad tamlamasındaki ilk sözcük ismi niteliyor mu, yoksa belirtiyor mu?", bins:["Niteler (nasıl?)","Belirtir (hangi? kaç?)"], items:[["tatlı elma",0],["şu elma",1],["beş elma",1],["yeşil elma",0],["her öğrenci",1],["çalışkan öğrenci",0]]}},
+  {t:"derin", type:"mc", p:P_AGAC, q:"Bu hikâyenin derin anlamı (verilmek istenen mesaj) hangisidir?", o:["Başkalarına yardım edebilmek için herkesten büyük ve güçlü olmak gerekir.","Eksik sandığımız yanlarımız da bir işe yarayabilir; herkesin değeri vardır.","Kendimizi başkalarıyla kıyaslamak bizi daha mutlu eder.","Hayatta başarılı olmak için gösterişli görünmek yeterlidir."], a:1,
+   h:"Derin anlam, olayın içindeki ayrıntı değil yazarın mesajıdır. Ağaç başta ne düşünüyordu, sonunda ne öğrendi?",
+   steps:["Başta: ağaç kısa ve gösterişsiz olduğu için üzgün.","Sonda: aynı alçak dalı sayesinde yavruları korudu ve kendinden memnun oldu.","Mesaj: eksik sandığımız yanlarımız da değerlidir. Cevap: B. Diğer seçenekler hikâyenin verdiği mesajla çelişir."],
+   twin:{type:"mc", p:"Minik bir tohum, toprağın altındaki karanlıkta haftalarca beklemek zorunda kaldı. Yanındaki tohumlar vazgeçip çürüdü; o ise yağmurun gelmesini umutla bekledi. Bir sabah toprağı yarıp başını dışarı uzattığında güneşin ilk ışıklarıyla karşılaştı ve beklemenin ne kadar değerli olduğunu anladı.", q:"Bu hikâyenin derin anlamı nedir?", o:["Hayatta her şeyi hemen elde etmeye çalışmalıyız.","Zorluklara sabırla katlanırsak güzel sonuçlara ulaşırız.","Başkaları vazgeçtiyse biz de vazgeçmeliyiz.","Güçlü olmak için yalnız kalmak gerekir."], a:1}},
+  {t:"bag", type:"mc", q:"Hangi cümlede bağlantı ifadesi yanlış kullanılmıştır?", o:["Çok yorgundum, bu yüzden erken uyudum.","Hava soğuktu, ama montumu giymedim.","Dişlerimi fırçaladım, çünkü uyumak için yatağa girdim.","Kitabı bitirdim, sonra film izledim."], a:2,
+   h:"Her cümlede iki parça arasındaki ilişkiye bak: sebep mi, sonuç mu, zıtlık mı, sıra mı? Bağlantı ifadesi bu ilişkiyle uyuşuyor mu?",
+   steps:["A: yorgunluk sebep, uyumak sonuç → “bu yüzden” doğru.","B: soğuk olmasına rağmen giymemiş (zıtlık) → “ama” doğru.","C: dişlerini fırçalamak, yatağa girmenin sebebi değil → “çünkü” yanlış. Cevap: C.","D: önce kitap, sonra film (sıra) → “sonra” doğru."],
+   twin:{type:"mc", q:"Hangi cümlede bağlantı ifadesi yanlış kullanılmıştır?", o:["Ders çalıştım, bu yüzden sınavda başarılı oldum.","Yemek hazırdı, ama masaya oturduk.","Kütüphaneye gittim, çünkü ödevim için kitap lazımdı.","Önce yemek yedik, sonra bulaşıkları yıkadık."], a:1}},
+  {t:"dede", rev:true, type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Annem pazara gitti, babam da işte, *bende* evde yalnızım.",
+   h:"“de/da” iki türlüdür: bağlaç (ayrı yazılır) ve bulunma eki (bitişik yazılır). “Ben de evde yalnızım.” yerine konabilen sözcüğü ara.",
+   steps:["“pazara” ve “işte” bulunma eki taşır, doğru.","“babam da” bağlaçtır ve ayrı yazılmış, doğru.","“bende” yerine “ben de” (bağlaç) olmalı. Yanlış sözcük: “bende”."],
+   twin:{type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Ödevi okulda bitirdim, arkadaşım *seninde* bitirmiş."}},
+  {t:"nok", rev:true, type:"punct", q:"İşaretleri doğru kutulara yerleştir. Önce işarete, sonra kutuya dokun (ya da sürükle).", s:"Hayret[!] Bu kadar güzel resmi sen mi yaptın[?] Bana da öğretir misin[?] Teşekkür ederim[.]",
+   h:"Şaşkınlık bildiren söz → ünlem. Soru anlamı taşıyan cümle → soru işareti. Bilgi veren ya da teşekkür eden cümle → nokta.",
+   steps:["“Hayret” şaşkınlık bildirir → ünlem (!)","“…sen mi yaptın” soru → soru işareti (?)","“…öğretir misin” soru → soru işareti (?)","“Teşekkür ederim” bildirme → nokta (.)"],
+   twin:{type:"punct", q:"İşaretleri doğru kutulara yerleştir.", s:"Eyvah[!] Anahtarımı nerede unuttum[?] Belki de masadadır[.] Hemen bakayım[.]"}},
+  {t:"buyuk", rev:true, type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Bu yaz ailemle Karadeniz'e gideceğiz, dönüşte *eskişehir'e* uğrayacağız.",
+   h:"Yer adlarının ilk harfi nasıl yazılır? Ek aldığında bu kural değişir mi? Cümledeki bütün yer adlarını bul.",
+   steps:["Özel adlar: Karadeniz ve Eskişehir.","“Karadeniz'e” doğru yazılmış.","“eskişehir'e” küçük harfle başlamış; doğrusu “Eskişehir'e”."],
+   twin:{type:"err", q:"Bu cümlede yazımı yanlış olan sözcüğe dokun.", s:"Yazın Ege'de tatil yaptık, dönüşte *bursa'ya* uğradık."}},
+  {t:"duygu", type:"mc", p:"Selin aylardır her gün antrenman yapıyor, müsabaka sabahı için formasını bile hazırlamıştı. Doktorun ayağındaki sakatlık yüzünden katılamayacağını söylemesi üzerine hiçbir şey söylemeden odasına gitti. Kapısını yavaşça kapattı, pencerenin önüne oturup uzun uzun dışarı baktı.", q:"Selin'in o anki duygusu en iyi hangisiyle ifade edilir?", o:["Hayal kırıklığı","Öfke","Gurur","Heyecan"], a:0,
+   h:"Selin bağırıp çağırmıyor, kapıyı da çarpmıyor. Sessizce dışarı bakıyor. Emek verdiği bir şeyden olunca insan ne hisseder?",
+   steps:["Selin uzun süre hazırlanmış ve katılamayacak.","Kapıyı yavaşça kapatıyor; öfke değil, sessiz bir üzüntü var.","Emek verdiği şeyin gerçekleşmemesi → hayal kırıklığı. Cevap: A."],
+   twin:{type:"mc", p:"Kerem yıllardır görmediği dedesini kapıda görünce bir an donakaldı, sonra gözleri dolarak ona sarıldı.", q:"Kerem'in duygusu hangisidir?", o:["Özlemin verdiği mutluluk","Korku","Utanç","Öfke"], a:0}},
+  {t:"deyim", type:"mc", p:"Ahmet, sınava yetişmek için yarım saat önce evden çıkmıştı ama yolda bisikletinin lastiği patladı. Koşa koşa durağa vardığında otobüs çoktan gitmişti. Etrafta kimse kalmamıştı. Çaresizce saatine baktı; iş işten geçmişti.", q:"“İş işten geçmek” deyimi bu parçada ne anlatır?", o:["Çok iş yapmış olmak","Geç kalmak; artık düzeltmek için fırsat kalmamak","Bir işi başkasına devretmek","İş değiştirmek"], a:1,
+   h:"Ahmet'in durumuna bak: otobüs gitmiş, kimse yok. Artık yapabileceği bir şey var mı?",
+   steps:["Otobüs gitmiş, Ahmet geç kalmış.","“Çaresizce” sözü, artık yapılacak bir şey olmadığını gösteriyor.","İş işten geçmek: geç kalmak, düzeltmek için fırsat kalmamak. Cevap: B."],
+   twin:{type:"mc", p:"Misafirler birdenbire kapıya dayanınca Nine'nin eli ayağına dolaştı; neyi nereye koyacağını bilemedi.", q:"“Eli ayağına dolaşmak” deyimi ne anlatır?", o:["Telaşından ne yapacağını şaşırmak","Yorulup yere düşmek","Ayağı burkulmak","Çok yavaş hareket etmek"], a:0}},
+  {t:"sifat", type:"mc", p:"Dün akşam bu eski sokakta üç küçük kedi gördüm.", q:"Cümledeki “bu, eski, üç, küçük” sözcükleri için hangisi doğrudur?", o:["“bu” ve “üç” belirtir; “eski” ve “küçük” niteler.","“bu” ve “eski” niteler; “üç” ve “küçük” belirtir.","Dördü de niteler.","Dördü de belirtir."], a:0,
+   h:"Her sözcüğe sor: “Nasıl bir?” cevabı verirse niteler. “Hangi? Kaç?” cevabı verirse belirtir.",
+   steps:["bu sokak → hangi sokak? → belirtir (işaret)","eski sokak → nasıl bir sokak? → niteler","üç kedi → kaç kedi? → belirtir (sayı)","küçük kedi → nasıl kedi? → niteler. Cevap: A."],
+   twin:{type:"mc", p:"O iki kırmızı balon gökyüzüne yükseldi.", q:"Cümledeki “o, iki, kırmızı” sözcükleri için hangisi doğrudur?", o:["“o” ve “iki” belirtir; “kırmızı” niteler.","“o” ve “kırmızı” niteler; “iki” belirtir.","Üçü de niteler.","“o” niteler; “iki” ve “kırmızı” belirtir."], a:0}},
+  {t:"bolum", type:"cls", q:"Bu hikâyenin cümlelerini bölümlerine yerleştir: giriş mi, gelişme mi, sonuç mu?", bins:["Giriş","Gelişme","Sonuç"], items:[["Dün okuldan çıkınca sağanak yağmura yakalandım.",0],["Şemsiyem yoktu; çantamı başıma kapatıp koşmaya başladım.",1],["Tam o sırada komşumuz Hasan Amca arabasını durdurup beni evime bıraktı.",1],["O gün komşuluğun ne kadar değerli olduğunu bir kez daha anladım.",2]],
+   h:"Giriş: olay nasıl başlıyor? Gelişme: olay nasıl ilerliyor, ne yaşanıyor? Sonuç: olay nasıl bitiyor, ne öğreniliyor?",
+   steps:["Yağmura yakalanma olayın başlangıcıdır → giriş.","Koşmak ve Hasan Amca'nın durması olayın ilerleyişidir → gelişme.","Komşuluğun değerini anlamak olayın sonunda varılan sonuçtur → sonuç."],
+   twin:{type:"cls", q:"Bu hikâyenin cümlelerini bölümlerine yerleştir: giriş mi, gelişme mi, sonuç mu?", bins:["Giriş","Gelişme","Sonuç"], items:[["Sabah erkenden bahçeye çıkan Elif, solmuş gülünü fark etti.",0],["Her gün suladı, toprağını gevşetti, güneşe çevirdi.",1],["Solan yapraklarını özenle ayıkladı.",1],["Emek verilen şeylerin karşılığının mutlaka alındığını öğrendi.",2]]}},
+  {t:"yuzey", type:"find", q:"Mert'in amacına ulaşamadığını metinde doğrudan söyleyen cümleye dokun.", sents:["Mert, Pazar günü dedesiyle birlikte göle balık tutmaya gitti.","Dedesi ona oltayı nasıl atacağını gösterdi.","Mert üç saat bekledi ama hiç balık tutamadı.","Yine de dönüş yolunda dedesiyle şarkı söyleyerek eve gitti."], a:2,
+   h:"Yüzey anlam metinde açıkça yazandır. “Amacına ulaşamadı” demek, “istediğini yapamadı” demektir. Hangi cümle bunu açıkça söylüyor?",
+   steps:["1. cümle: nereye gittiklerini söylüyor, sonuçtan söz etmiyor.","2. cümle: oltanın nasıl atılacağını anlatıyor.","3. cümle: “hiç balık tutamadı”; amacına ulaşamadığını açıkça söylüyor. Cevap: 3. cümle."],
+   twin:{type:"find", q:"Zeynep'in kitabı kısa sürede okuduğunu metinde doğrudan söyleyen cümleye dokun.", sents:["Zeynep, kütüphaneden aldığı kitabı iki günde bitirdi.","Kitabın sonunda kahraman, kaybolan kedisini buldu.","Zeynep kitabı arkadaşı Defne'ye de önerdi.","Defne ertesi gün kitabı ödünç aldı."], a:0}}
 ];
 
 /* ===================== BİLGE'NİN SÖZLERİ ===================== */
@@ -718,6 +802,7 @@ const SFX={
  fanfare(){const t=AU.ctx.currentTime; [[72,0],[76,.15],[79,.3],[84,.45],[79,.75],[84,.9]].forEach(([n,d])=>{harp(NF(n),t+d,.15);chime(NF(n+12),t+d,1.2,.05)}); pad([NF(60),NF(64),NF(67),NF(72)].map(f=>f),t+.45,2.4,.05)}
 };
 window.__au={AU,SFX,auInit};
+setTimeout(()=>{window.__t={QS,renderTask}},0);
 function sfx(n){ try{ if(!AU.ctx) auInit(); if(AU.ctx&&SFX[n]) SFX[n]() }catch(e){} }
 document.addEventListener('pointerdown',e=>{ auInit(); if(e.target.closest('button,.opt,.w,.wk,a.btn,input[type=range]')) sfx('click') },true);
 /* ===================== BİLGE (SVG) ===================== */
@@ -1043,39 +1128,85 @@ function renderTask(el,task,lock,done){
  const pass=task.p?`<div class="passage">${esc(task.p)}</div>`:'';
  const head=`${pass}<p class="qtext">${esc(task.q)}</p>`;
  if(task.type==="mc"){
-  el.innerHTML=head+`<div class="opts">${task.o.map((o,i)=>`<button class="opt ${lock.dis.includes(i)?'off':''}" data-i="${i}"><b>${L[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
-  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===task.a;b.classList.add(ok?'right':'wrong');el.querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(()=>done(ok,{pick:i}),500)});
+  const long=Math.max(...task.o.map(o=>o.length))>18;
+  const sty=task.sty||(!long?'bal':(task.p?'plank':'cloud'));
+  const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+  const pal=["#e57373","#4db6ac","#7986cb","#ffb74d"];
+  const cls_={bal:'bal',cloud:'cloud',plank:'plank'}[sty];
+  const wrapc={bal:'bals',cloud:'clouds',plank:'planks'}[sty];
+  el.innerHTML=head+`<div class="${wrapc}">${task.o.map((o,i)=>{
+    const off=lock.dis.includes(i)?'off':'';
+    if(sty==='bal') return `<button class="${cls_} ${off}" data-i="${i}" style="background:${pal[i%4]};--t:${(2.2+i*.45).toFixed(2)}s;${off?'visibility:hidden':''}"><b>${L[i]}</b>${esc(o)}</button>`;
+    return `<button class="${cls_} ${off}" data-i="${i}" style="--t:${(2.8+i*.4).toFixed(2)}s"><b>${L[i]}</b><span>${esc(o)}</span></button>`}).join('')}</div>`;
+  el.querySelectorAll('.'+cls_).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===task.a;
+    el.querySelectorAll('.'+cls_).forEach(x=>x.disabled=true);
+    if(sty==='bal') b.classList.add(ok?'ok':'pop'); else b.classList.add(ok?'ok':'no');
+    sfx(ok?'magic':'click');
+    setTimeout(()=>done(ok,{pick:i}),sty==='bal'?600:500)});
  }
  else if(task.type==="match"){
-  const R=task._r||(task._r=shuffle(task.pairs.map((p,i)=>i)));
-  const pc=["#ff6b4a","#1d9bb5","#7e57c2","#f9a825"];
-  const pair={}; lock.ok.forEach(i=>pair[i]=i); let sel=null;
-  const draw=()=>{
-   el.innerHTML=head+`<div class="match">${task.pairs.map((p,i)=>{
-     const li=i, ri=R[i];
-     const lc=pair[li]!==undefined?pc[li]:null; const owner=Object.keys(pair).find(k=>pair[k]===ri); const rc=owner!==undefined?pc[owner]:null;
-     const lk=lock.ok.includes(li), rk=lock.ok.includes(+owner);
-     return `<button class="mi ${sel===li?'sel':''} ${lk?'lockd':''}" data-l="${li}" style="${lc?`border-color:${lc};background:${lc}22`:''}">${lc?`<span class="pc" style="background:${lc}"></span>`:''}${esc(p[0])}</button>
-             <button class="mi ${owner!==undefined&&rk?'lockd':''}" data-r="${ri}" style="${rc?`border-color:${rc};background:${rc}22`:''}">${rc?`<span class="pc" style="background:${rc}"></span>`:''}${esc(task.pairs[ri][1])}</button>`}).join('')}</div>
-     <p class="muted" style="margin:10px 0 0">Soldan bir kutuya, sonra sağdaki eşine dokun. Yanlış eşleştirdiysen kutuya tekrar dokunup değiştirebilirsin.</p>
-     <div class="actions"><button class="btn go" id="chk" ${Object.keys(pair).length<task.pairs.length?'disabled':''}>Kontrol et</button></div>`;
-   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l; if(pair[i]!==undefined){delete pair[i];sel=i}else sel=(sel===i?null:i); draw()});
-   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r; const owner=Object.keys(pair).find(k=>pair[k]===r); if(owner!==undefined&&lock.ok.includes(+owner))return; if(owner!==undefined)delete pair[owner]; if(sel!==null){pair[sel]=r;sel=null} draw()});
-   const chk=document.getElementById('chk'); if(chk) chk.onclick=()=>{const ok=task.pairs.map((p,i)=>i).filter(i=>pair[i]===i); done(ok.length===task.pairs.length,{ok})};
-  }; draw();
+  const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+  const n=task.pairs.length;
+  const words=[]; task.pairs.forEach((pr,i)=>{ if(!lock.ok.includes(i)){words.push({i,side:0,t:pr[0]});words.push({i,side:1,t:pr[1]})} });
+  const mix=shuffle(words);
+  el.innerHTML=head+`<div class="donechips">${lock.ok.map(i=>`<span>✓ ${esc(task.pairs[i][0])} = ${esc(task.pairs[i][1])}</span>`).join('')}</div>
+   <div class="arena" id="ar">${mix.map((w,k)=>`<button class="fw" data-k="${k}" style="--t:${(3.5+Math.random()*3).toFixed(2)}s;--dx:${(5+Math.random()*9).toFixed(0)}px;--dy:${(4+Math.random()*8).toFixed(0)}px">${esc(w.t)}</button>`).join('')}<img class="catcher" id="ct" src="f/bilge_0.webp" alt=""></div>
+   <p class="muted" style="margin:10px 0 0">Uçuşan kelimelerden birine, sonra eş anlamlısına dokun. Bilge onları yakalasın!</p>`;
+  const ar=document.getElementById('ar'), ct=document.getElementById('ct'), fws=[...ar.querySelectorAll('.fw')];
+  const place=()=>{ const W_=ar.clientWidth,H_=ar.clientHeight; const cols=W_<560?2:4, rows=Math.ceil(fws.length/cols);
+    fws.forEach((f,k)=>{const cx=k%cols, cy=Math.floor(k/cols); const cw=(W_-100)/cols, ch=(H_-110)/rows;
+      f.style.left=Math.max(4,Math.min(W_-f.offsetWidth-4, 8+cx*cw+Math.random()*Math.max(0,cw-f.offsetWidth-6)))+'px';
+      f.style.top=Math.max(4, 8+cy*ch+Math.random()*Math.max(0,ch-f.offsetHeight-6))+'px'}); };
+  place(); ct.style.left=(ar.clientWidth-96)+'px'; ct.style.top=(ar.clientHeight-92)+'px'; ct.style.right='auto'; ct.style.bottom='auto';
+  let sel=null; const matched=[...lock.ok];
+  const center=f=>({x:f.offsetLeft+f.offsetWidth/2-43,y:f.offsetTop+f.offsetHeight/2-43});
+  fws.forEach((f,k)=>f.onclick=()=>{
+    if(f.classList.contains('gone')) return;
+    if(sel===null){sel=k;f.classList.add('sel');sfx('click');return}
+    if(sel===k){f.classList.remove('sel');sel=null;return}
+    const A=mix[sel],B=mix[k],fa=fws[sel];
+    fa.classList.remove('sel'); sel=null;
+    if(A.i===B.i && A.side!==B.side){
+      matched.push(A.i); sfx('magic');
+      const c1=center(fa),c2=center(f); ct.classList.add('fly'); ct.style.left=((c1.x+c2.x)/2)+'px'; ct.style.top=((c1.y+c2.y)/2)+'px';
+      setTimeout(()=>{fa.classList.add('gone');f.classList.add('gone');ct.style.left=(ar.clientWidth-96)+'px';ct.style.top=(ar.clientHeight-92)+'px';
+        setTimeout(()=>{ct.classList.remove('fly'); if(matched.length===n) done(true,{ok:matched})},600)},550);
+    } else {
+      fa.classList.add('bad'); f.classList.add('bad'); sfx('wrong');
+      setTimeout(()=>done(false,{ok:matched}),650);
+    }
+  });
  }
  else if(task.type==="cls"){
-  const v={}; lock.ok.forEach(i=>v[i]=task.items[i][1]);
+  const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+  const placed=[...lock.ok]; let sel=null; const N=task.items.length;
   const draw=()=>{
-   el.innerHTML=head+`<div class="cls">${task.items.map((it,i)=>`<div class="crow ${lock.ok.includes(i)?'lockd':''}"><span>${esc(it[0])}</span>${task.bins.map((b,j)=>`<button class="${v[i]===j?'on':''}" data-i="${i}" data-j="${j}">${esc(b)}</button>`).join('')}</div>`).join('')}</div>
-   <div class="actions"><button class="btn go" id="chk" ${Object.keys(v).length<task.items.length?'disabled':''}>Kontrol et</button></div>`;
-   el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{v[+b.dataset.i]=+b.dataset.j;draw()});
-   document.getElementById('chk').onclick=()=>{const ok=task.items.map((it,i)=>i).filter(i=>v[i]===task.items[i][1]);done(ok.length===task.items.length,{ok})};
+   const bc=["#e57373","#4db6ac","#7986cb"];
+   el.innerHTML=head+`<p class="muted" style="margin:0 0 8px">Havada uçuşan kutulardan birine, sonra doğru sepete dokun (ya da sürükle).</p>
+   <div class="sky">${task.items.map((it,i)=>placed.includes(i)?'':`<button class="chip ${sel===i?'sel':''}" draggable="true" data-i="${i}" style="--t:${(2.4+(i%4)*.5).toFixed(2)}s">${esc(it[0])}</button>`).join('')}</div>
+   <div class="baskets" style="--n:${task.bins.length}">${task.bins.map((b,j)=>`<div class="basket" data-j="${j}" tabindex="0" role="button" style="border-color:${bc[j%3]}"><span class="cnt">${placed.filter(i=>task.items[i][1]===j).length}</span>${placed.filter(i=>task.items[i][1]===j).map(i=>`<span class="got">${esc(task.items[i][0].length>34?task.items[i][0].slice(0,32)+'…':task.items[i][0])}</span>`).join('')}${esc(b)}</div>`).join('')}</div>`;
+   const drop=(i,j)=>{
+     const chip=el.querySelector(`.chip[data-i="${i}"]`), bk=el.querySelector(`.basket[data-j="${j}"]`);
+     if(task.items[i][1]===j){ sfx('magic'); placed.push(i); sel=null;
+       if(chip){chip.style.transition='all .4s';chip.style.opacity='0';chip.style.transform='scale(.3) translateY(60px)'}
+       setTimeout(()=>{ if(placed.length===N){ draw(); done(true,{ok:placed}) } else draw()},380);
+     } else { if(chip)chip.classList.add('bad'); bk.classList.add('bad'); sfx('wrong'); setTimeout(()=>done(false,{ok:placed}),650) }
+   };
+   el.querySelectorAll('.chip').forEach(c=>{const i=+c.dataset.i; c.onclick=()=>{sel=sel===i?null:i;sfx('click');draw()}; c.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i))});
+   el.querySelectorAll('.basket').forEach(b=>{const j=+b.dataset.j;
+     b.onclick=()=>{ if(sel!==null) drop(sel,j) };
+     b.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&sel!==null)drop(sel,j)};
+     b.ondragover=e=>{e.preventDefault();b.classList.add('over')}; b.ondragleave=()=>b.classList.remove('over');
+     b.ondrop=e=>{e.preventDefault();b.classList.remove('over');const i=+e.dataTransfer.getData('text/plain'); if(!isNaN(i)&&!placed.includes(i)) drop(i,j)}});
   }; draw();
+ }
+ else if(task.type==="find"){
+  el.innerHTML=head+`<div class="scroll">${task.sents.map((t,i)=>`<button class="fs ${lock.dis.includes(i)?'off':''}" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+  el.querySelectorAll('.fs').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===task.a;b.classList.add(ok?'ok':'no');el.querySelectorAll('.fs').forEach(x=>x.disabled=true);try{SFX[ok?'magic':'click']()}catch(e){}setTimeout(()=>done(ok,{pick:i}),550)});
  }
  else if(task.type==="err"){
   const words=task.s.split(' '); const ans=words.findIndex(w=>w.startsWith('*'));
-  el.innerHTML=head+`<div class="sent">${words.map((w,i)=>`<button class="w ${lock.dis.includes(i)?'off':''}" data-i="${i}">${esc(w.replace(/\*/g,''))}</button>`).join(' ')}</div>`;
+  el.innerHTML=head+`<div class="sent hunt">${words.map((w,i)=>`<button class="w ${lock.dis.includes(i)?'off':''}" data-i="${i}">${esc(w.replace(/\*/g,''))}</button>`).join(' ')}</div>`;
   el.querySelectorAll('.w').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===ans;b.style.background=ok?'#c8f0c9':'#ffd0d0';el.querySelectorAll('.w').forEach(x=>x.disabled=true);setTimeout(()=>done(ok,{pick:i}),500)});
  }
  else if(task.type==="punct"){
@@ -1114,7 +1245,8 @@ function ask(){
  const hint=c.att===3?`<div class="hint" style="margin-top:12px"><b>İpucu:</b> ${esc(q.h)}</div>`:'';
  app.innerHTML=qframe(q,label,hint);
  document.getElementById('map').onclick=()=>valley();
- const line=c.att===1?pick(LINES.ask):c.att===2?pick(["Şimdi tekrar dene.","Hadi, bu sefer olacak.","Öğrendiklerini kullan."]):"Yanlışını kaldırdım, ipucuna bak.";
+ const MSAY={match:["Nerede kaldın? Şu kelimeleri eş anlamlarıyla birleştirmeme yardım et!","Kelimeler uçup gidiyor! Eşlerini bulmama yardım et!"],cls:["Kutuları sepetlere atmama yardım eder misin?","Hangisi nereye? Sen söyle, ben yerleştireyim!"],find:["Doğru cümleyi bulmama yardım et!"],err:["Karmakarış bir kelimeyi bozmuş. Bulmama yardım et!"],punct:["İşaretler uçup gitmiş. Yerlerine koyalım!"]};
+ const line=c.att===1?(MSAY[q.type]&&Math.random()<.85?pick(MSAY[q.type]):pick(LINES.ask)):c.att===2?pick(["Şimdi tekrar dene.","Hadi, bu sefer olacak.","Öğrendiklerini kullan."]):"Yanlışını kaldırdım, ipucuna bak.";
  setGuide(c.att===2?"think":"",line);
  renderTask(document.getElementById('task'),q,lock,(ok,info)=>{
   if(ok){
