@@ -423,6 +423,40 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 @keyframes dustup{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:.9}50%{transform:translate(var(--sx,20px),-55vh) scale(1)}90%{opacity:.7}100%{transform:translate(calc(var(--sx,20px)*-1),-112vh) scale(.5);opacity:0}}
 #top,#app{position:relative;z-index:1}#top{position:sticky}
 .card{box-shadow:0 4px 0 var(--line),0 0 30px rgba(255,214,120,.25)}
+
+/* ===== Canva görselleriyle profesyonel görünüm ===== */
+body{background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30)),url(ui/bg-page.jpg) center/cover fixed,var(--bg)}
+.card{background:linear-gradient(rgba(255,253,246,.88),rgba(255,253,246,.88)),url(ui/parch.jpg) center/cover;border:2px solid rgba(214,172,92,.55);box-shadow:0 6px 0 rgba(139,98,40,.22),0 0 34px rgba(255,214,120,.35)}
+.passage{background:linear-gradient(rgba(255,250,235,.7),rgba(255,250,235,.7)),url(ui/parch.jpg) center/cover;border:2px solid #d9b46a;border-radius:16px;box-shadow:inset 0 0 18px rgba(176,128,48,.25)}
+.scroll{background:linear-gradient(rgba(255,250,235,.6),rgba(255,250,235,.6)),url(ui/parch.jpg) center/cover;border:3px solid #d9b46a}
+.fs{background:rgba(255,253,244,.85)}
+.btn{background:linear-gradient(#ff8a63,#ff6b4a 55%,#e9532f);border:2px solid #fff3;box-shadow:0 5px 0 #b93e22,inset 0 2px 0 rgba(255,255,255,.45),0 8px 18px rgba(233,83,47,.35);text-shadow:0 1px 2px #0003}
+.btn.alt{background:linear-gradient(#fff,#eaf6fa);color:var(--deep);border:2px solid #bfe0e8;box-shadow:0 5px 0 #b7d3dd,inset 0 2px 0 #fff;text-shadow:none}
+.arena{background:url(ui/bg-sky.jpg) center/cover;border-color:#fff}
+.arena .fw{background:linear-gradient(#fffdf4,#fff1c8);border:3px solid #e2b24a;color:#5a3a0a;box-shadow:0 5px 0 #b98a2a88,0 0 18px #fff9}
+.arena .fw.sel{background:linear-gradient(#fff0a8,#ffd54a);border-color:#f08a00}
+.sky{background:url(ui/bg-sky.jpg) center top/cover;min-height:240px}
+.sch{background:linear-gradient(#fffdf4,#fff1c8);border:3px solid #e2b24a;color:#4a3208}
+.sch.sel{background:linear-gradient(#fff0a8,#ffd54a);border-color:#f08a00}
+.bals{background:url(ui/bg-sky.jpg) center/cover;padding:26px 8px 30px;gap:6px 14px}
+.bal{width:clamp(120px,19vw,170px);height:clamp(250px,40vw,330px);min-width:0;padding:0 14px clamp(80px,13vw,110px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bi) center bottom/contain no-repeat;box-shadow:none;border-radius:0;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.55),0 0 8px rgba(0,0,0,.35);font-size:clamp(15px,2.2vw,19px);line-height:1.15}
+.bal::after{display:none}
+.bal b{font-size:13px;opacity:.95;margin-bottom:4px;background:#0003;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.bal.ok{filter:drop-shadow(0 0 14px #ffe27a) brightness(1.1);transform:translateY(-12px) scale(1.08)}
+.baskets{gap:6px;margin-top:6px}
+.basket{background:none;border:none;box-shadow:none;min-height:0;padding:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#4a2a08}
+.basket:hover,.basket.over{filter:drop-shadow(0 0 12px #ffd54a);transform:translateY(-4px)}
+.basket .bimg{width:min(220px,88%);aspect-ratio:1/.95;background:var(--bk) center bottom/contain no-repeat}
+.basket .blab{margin-top:-6px;background:linear-gradient(rgba(255,250,235,.95),rgba(246,225,176,.95));border:2px solid #c9a050;border-radius:999px;padding:4px 16px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #a07a2e66}
+.basket .gots{display:flex;flex-direction:column;gap:3px;align-items:center;margin-bottom:-14px;z-index:2;max-width:100%}
+.basket .got{background:#fffbe8;border:2px solid #c9a050;border-radius:10px;padding:1px 8px;font-size:12px;max-width:100%}
+.basket .cnt{top:0;right:8%}
+.plank{background:linear-gradient(rgba(0,0,0,.04),rgba(0,0,0,.12)),url(ui/wood.jpg) center/cover;border:3px solid #6a3f17;color:#2a1403;text-shadow:0 1px 0 rgba(255,235,190,.55);box-shadow:0 6px 0 #4b2c0f99,inset 0 2px 0 rgba(255,235,190,.35)}
+.plank::before,.plank::after{display:none}
+.plank b{background:#fff3d6;border:2px solid #6a3f17;color:#4b2c0f;left:14px}
+.plank{padding-left:56px}
+.cloud{background:linear-gradient(#fff,#eef7ff);border:3px solid #cfe6f7}
+.opt{background:linear-gradient(#fff,#f4fafc)}
 </style>
 </head>
 <body>
@@ -827,7 +861,7 @@ const GEST={"":["bilge","bilge","bilge-dusun","bilge","bilge-alkis"],
  think:["bilge-dusun","bilge","bilge-dusun"],
  sad:["bilge-uzgun"],
  angry:["bilge-kizgin","bilge-kizgin","bilge"]};
-PNAMES.forEach(p=>{[0,2,3].concat(HASB.includes(p)?['b']:[]).forEach(l=>{const i=new Image();i.src=fsrc(p,l)})});["karma.png","tini.png","fener.png"].forEach(src=>{const i=new Image();i.src=src});
+PNAMES.forEach(p=>{[0,2,3].concat(HASB.includes(p)?['b']:[]).forEach(l=>{const i=new Image();i.src=fsrc(p,l)})});["karma.png","tini.png","fener.png","ui/bal0.webp","ui/bal1.webp","ui/bal2.webp","ui/bal3.webp","ui/bsk0.webp","ui/bsk1.webp","ui/bsk2.webp"].forEach(src=>{const i=new Image();i.src=src});
 function owl(mood=""){const p=POSE[mood]||"bilge";const set=on=>`<div class="set${on?' on':''}"><img class="bd" src="${fsrc(p,0)}" alt="" draggable="false"><img class="hd" src="${fsrc(p,0)}" alt="" draggable="false"></div>`;
  return `<div class="owl ${mood}" data-m="${mood}" data-p="${p}" data-l="0"><div class="rig">${set(1)}${set(0)}</div><span class="fx"><i></i><i></i><i></i></span></div>`}
 const onSet=o=>o.querySelector('.rig .set.on')||o.querySelector('.rig .set');
@@ -1147,7 +1181,7 @@ function renderTask(el,task,lock,done){
   const wrapc={bal:'bals',cloud:'clouds',plank:'planks'}[sty];
   el.innerHTML=head+`<div class="${wrapc}">${task.o.map((o,i)=>{
     const off=lock.dis.includes(i)?'off':'';
-    if(sty==='bal') return `<button class="${cls_} ${off}" data-i="${i}" style="background:${pal[i%4]};--t:${(2.2+i*.45).toFixed(2)}s;${off?'visibility:hidden':''}"><b>${L[i]}</b>${esc(o)}</button>`;
+    if(sty==='bal') return `<button class="${cls_} ${off}" data-i="${i}" style="--bi:url(ui/bal${i%4}.webp);--t:${(2.2+i*.45).toFixed(2)}s;${off?'visibility:hidden':''}"><b>${L[i]}</b>${esc(o)}</button>`;
     return `<button class="${cls_} ${off}" data-i="${i}" style="--t:${(2.8+i*.4).toFixed(2)}s"><b>${L[i]}</b><span>${esc(o)}</span></button>`}).join('')}</div>`;
   el.querySelectorAll('.'+cls_).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===task.a;
     el.querySelectorAll('.'+cls_).forEach(x=>x.disabled=true);
@@ -1195,7 +1229,7 @@ function renderTask(el,task,lock,done){
    const bc=["#e57373","#4db6ac","#7986cb"];
    el.innerHTML=head+`<p class="muted" style="margin:0 0 8px">Havada uçuşan kutulardan birine, sonra doğru sepete dokun (ya da sürükle).</p>
    <div class="sky">${task.items.map((it,i)=>placed.includes(i)?'':`<button class="sch ${sel===i?'sel':''}" draggable="true" data-i="${i}" style="--t:${(2.4+(i%4)*.5).toFixed(2)}s">${esc(it[0])}</button>`).join('')}</div>
-   <div class="baskets" style="--n:${task.bins.length}">${task.bins.map((b,j)=>`<div class="basket" data-j="${j}" tabindex="0" role="button" style="border-color:${bc[j%3]}"><span class="cnt">${placed.filter(i=>task.items[i][1]===j).length}</span>${placed.filter(i=>task.items[i][1]===j).map(i=>`<span class="got">${esc(task.items[i][0].length>34?task.items[i][0].slice(0,32)+'…':task.items[i][0])}</span>`).join('')}${esc(b)}</div>`).join('')}</div>`;
+   <div class="baskets" style="--n:${task.bins.length}">${task.bins.map((b,j)=>`<div class="basket" data-j="${j}" tabindex="0" role="button" aria-label="${esc(b)}"><span class="cnt">${placed.filter(i=>task.items[i][1]===j).length}</span><div class="gots">${placed.filter(i=>task.items[i][1]===j).map(i=>`<span class="got">${esc(task.items[i][0].length>30?task.items[i][0].slice(0,28)+'…':task.items[i][0])}</span>`).join('')}</div><div class="bimg" style="--bk:url(ui/bsk${j%3}.webp)"></div><b class="blab">${esc(b)}</b></div>`).join('')}</div>`;
    const drop=(i,j)=>{
      const chip=el.querySelector(`.sch[data-i="${i}"]`), bk=el.querySelector(`.basket[data-j="${j}"]`);
      if(task.items[i][1]===j){ sfx('magic'); placed.push(i); sel=null;
