@@ -131,7 +131,7 @@ input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14p
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1100px)}}
 /* valley */
 .mapwrap{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 rgba(15,95,122,.15)}
-.mapwrap svg.scene{display:block;width:100%;height:auto}
+.mapwrap svg.scene{display:block;width:100%;height:auto;max-height:calc(100dvh - 300px);min-height:230px}
 .mowl{position:absolute;width:clamp(48px,8vw,78px);transform:translate(-50%,-108%);pointer-events:none;z-index:3}
 .stop{cursor:default}
 .stop.cur{cursor:pointer}
@@ -457,6 +457,31 @@ body{background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30)),url
 .plank{padding-left:56px}
 .cloud{background:linear-gradient(#fff,#eef7ff);border:3px solid #cfe6f7}
 .opt{background:linear-gradient(#fff,#f4fafc)}
+
+/* sonuç ekranı: yan yana */
+@media(min-width:900px){.reg{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}
+.reg .mapwrap svg.scene{max-height:34vh;min-height:0}.reg .rer{margin-top:0!important}.reg .rel .guide{margin-top:4px}}
+/* ===== ekrana sığdırma ===== */
+html,body{height:100%}
+#app{padding-top:8px;padding-bottom:12px}
+.guide{margin-bottom:8px}
+.guide .owlbox{width:clamp(84px,17vh,150px)}
+.card{padding:clamp(12px,2.2vh,22px) clamp(14px,2.4vw,26px)}
+.qtext{margin:4px 0 8px;font-size:clamp(18px,3vh,25px)}
+.passage{font-size:clamp(15px,2.5vh,18px);padding:10px 14px;margin-bottom:8px}
+.arena{height:clamp(230px,40vh,370px)}
+.sky{min-height:0;padding:10px;gap:8px}
+.sch{padding:7px 14px;font-size:clamp(14px,2.2vh,17px)}
+.bals{padding:14px 8px 16px}
+.bal{height:clamp(200px,36vh,320px);width:clamp(110px,17vw,160px);padding-bottom:clamp(64px,11vh,104px)}
+.baskets{margin-top:20px}
+.basket .bimg{width:min(190px,88%,26vh)}
+.plank,.cloud{padding-top:9px;padding-bottom:9px;font-size:clamp(15px,2.4vh,18px)}
+.planks,.clouds{gap:8px}
+.fs{padding:8px 14px;font-size:clamp(15px,2.4vh,18px)}
+.opt{min-height:48px;padding:6px 12px}
+.qhead{margin-bottom:2px}
+@media(max-height:760px){#top{padding-top:4px;padding-bottom:4px}#top img{height:38px}.btn{min-height:42px;padding:6px 18px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -1447,10 +1472,10 @@ function weekEnd(){AU.after='map';
  const vals=[G.name,G.cls,String(pts),fmt(c.end-c.start),helped.join(', ')||'Yok',hard.join(', ')||'Yok',`${c.week}. diyar (${W.yer}, plan ${W.hf}. hafta)`];
  const url=FORM+FKEYS.map((k,i)=>`&${k}=${encodeURIComponent(vals[i])}`).join('');
  app.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:clamp(28px,4vw,40px)">${esc(W.yer)} kurtarıldı!</h2></div>
-  <div class="mapwrap">${scene()}</div>
+  <div class="reg"><div class="rel"><div class="mapwrap">${scene()}</div>
   ${guide("happy","",'gw')}
-  <div class="achv"><span class="bi">${W.ikon}</span><div><small>Bölüm başarısı</small><b>${esc(W.basari)}</b></div></div>
-  <div class="card" style="margin-top:12px">
+  <div class="achv"><span class="bi">${W.ikon}</span><div><small>Bölüm başarısı</small><b>${esc(W.basari)}</b></div></div></div>
+  <div class="card rer" style="margin-top:12px">
    <div class="stats"><div><div class="big-num">${pts}</div>puan (en çok ${max})</div><div><div class="big-num">${QS.length}</div>sayfa kurtarıldı</div><div><div class="big-num" style="font-size:32px">${fmt(c.end-c.start)}</div>süre</div></div>
    <p><b>Yardımla çözülen sorular:</b> ${esc(helped.join(', ')||'Yok')}</p>
    <p><b>Zorlandığın konular:</b> ${esc(hard.join(', ')||'Yok')}</p>
@@ -1458,7 +1483,7 @@ function weekEnd(){AU.after='map';
    <p id="gst">Düğmeye bas, sonucun doğrudan öğretmenine gitsin.</p>
    <div class="actions"><button class="btn go" id="gsend">${c.sent?'Tekrar gönder':'Sonucumu öğretmenime gönder'}</button><button class="btn alt" id="bk">Macera haritası</button></div>
    <p class="muted" style="font-size:14px;margin-top:10px">Gönderilemezse <a href="${esc(url)}" target="_blank" rel="noopener">bu bağlantıyı</a> kullanabilirsin.</p>
-  </div>`;
+  </div</div>`;
  if(first) bridgeFinale(()=>finale(pts,helped.length)); else setGuide("happy",`Yaşasın ${G.name.split(' ')[0]}! ${W.basari} ${W.yer} kurtarıldı ve Büyük Kelime Kitabı'na ${QS.length} sayfa geri döndü. Şimdi sonucunu öğretmenine gönder. Sıradaki diyarda görüşürüz!`,'gw');
  confetti();
  const gb=document.getElementById('gsend'),gs=document.getElementById('gst');
@@ -1568,6 +1593,21 @@ setInterval(()=>{
   if(im.tagName.toLowerCase()==='image'){ if(im.getAttribute('href')!==src) im.setAttribute('href',src) } else if(!im.src.endsWith(src)) im.src=src;
  });
 },105);
+
+
+/* ekrana sığdırma: içerik pencereden uzunsa sayfayı küçült (masaüstü/tablet yatay) */
+(function(){
+ let raf=0;
+ const fit=()=>{ raf=0; const a=document.getElementById('app'),h=document.getElementById('top'); if(!a||!h) return;
+  a.style.zoom=''; if(innerWidth<700||a.querySelector('.saga')){return}
+  const avail=innerHeight-h.offsetHeight-2, need=a.getBoundingClientRect().height;
+  if(need>avail){ const z=Math.max(.55,avail/need); a.style.zoom=z.toFixed(3) } };
+ const req=()=>{ if(!raf) raf=requestAnimationFrame(fit) };
+ new MutationObserver(req).observe(document.getElementById('app'),{childList:true,subtree:true});
+ addEventListener('resize',req); addEventListener('load',()=>setTimeout(req,300));
+ document.addEventListener('load',req,true);
+ setInterval(req,1200);
+})();
 
 /* ===================== BAŞLAT ===================== */
 function boot(){ intro(route) }
