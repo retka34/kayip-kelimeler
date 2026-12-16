@@ -156,6 +156,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
   <div id="form"><input id="nm" placeholder="Adın" maxlength="20" autocomplete="off"><input id="sn" placeholder="Soyadın" maxlength="24" autocomplete="off"><input id="cl" placeholder="Sınıfın (örn. 5-A)" maxlength="8" autocomplete="off"></div><div id="ferr" style="color:#ffd0d8;min-height:1.2em;font-size:16px"></div>
   <button class="btn" id="go">▶ Yolculuğa Başla</button>
   <p style="font-size:14px;opacity:.8">Tableti yatay tut. Sol başparmak yürütür, sağ başparmak kamerayı çevirir.</p>
+  <p style="font-size:12px;opacity:.55">Sürüm: 16.12 · 19:40 · öğretmene gönder</p>
 </div>
 
 <div id="report" class="layer hidden"><div class="wrap">
@@ -191,7 +192,6 @@ const S={name:'',first:'Yolcu',cls:'',log:{},done:{}};
 const addr=t=>t;
 function logAct(t,a,ms){(S.log[t]=S.log[t]||{acts:[]}).acts.push({name:a.name,wrong:a.wrong+(a.spent||0),assist:a.assist,ms,gates:a.gates,book:[...a.book],notes:[...a.notes]});
   try{localStorage.setItem('lay_son',JSON.stringify({name:S.name,log:S.log}))}catch(e){}}
-
 /* =================== KİTAP SORULARI (s. sayfa) =================== */
 const Q={
  paket:{page:'s.18',konu:'Dedenin karısının paketle ilgili isteği',q:'Dedenin karısı ölmeden önce, sandıktaki paketle ilgili ne istemişti?',
@@ -287,6 +287,7 @@ function schedule(){if(!AC)return;const P=MP[curMusic]||MP.village;
     if(P.perc==='darbuka'){if(i===0)thud(t,.07,150);else if(i===2||i===5)tick(t,.04,2500);else if(i===3)thud(t,.04,200)}
     if(P.perc==='rain'&&i%2===0)tick(t+Math.random()*.1,.018,6000);
     mNext+=P.step;mStep++}}
+
 
 /* =================== THREE =================== */
 const canvas=$('c');
