@@ -24,6 +24,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
 #title h1{margin:0;font-size:clamp(32px,6vw,66px);color:#fff3c8;text-shadow:0 0 24px #ffe9a8aa,0 3px 0 #6d4a8a;letter-spacing:1px;font-weight:400;font-style:italic}
 #title p{margin:0;max-width:640px;font-size:clamp(14px,2.2vw,20px);color:#f1e8ff;line-height:1.45}
 #form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#title select{pointer-events:auto;font-size:22px;padding:10px 16px;border-radius:14px;border:3px solid #f0c981;background:#fffaf0;color:#3b2d4d;text-align:center;text-align-last:center;width:min(240px,80vw)}
 #title input{pointer-events:auto;font-size:22px;padding:10px 16px;border-radius:14px;border:3px solid #f0c981;background:#fffaf0;color:#3b2d4d;text-align:center;width:min(240px,80vw);user-select:text;-webkit-user-select:text}
 #tchars{display:flex;align-items:flex-end;gap:18px;height:30vh}
 #tchars .dstk{position:relative;height:100%;filter:drop-shadow(0 6px 10px #0006)}#tchars .dstk img{position:absolute;left:0;top:0;width:100%;height:100%}#tchars>img{height:100%;filter:drop-shadow(0 6px 10px #0006)}
@@ -153,10 +154,11 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
   <h1>Limon Ağacının Yolcusu</h1>
   <div id="tchars"></div>
   <p>Gece köyündeki limon ağacının dalları kuruyor. Masalların parçaları yerinden oynadı. Sen Yolcu'sun: masallara gir, parçaları yerine koy, ağacı yeşert.</p>
-  <div id="form"><input id="nm" placeholder="Adın" maxlength="20" autocomplete="off"><input id="sn" placeholder="Soyadın" maxlength="24" autocomplete="off"><input id="cl" placeholder="Sınıfın (örn. 5-A)" maxlength="8" autocomplete="off"></div><div id="ferr" style="color:#ffd0d8;min-height:1.2em;font-size:16px"></div>
+  <div id="form"><input id="nm" placeholder="Adın" maxlength="20" autocomplete="off"><input id="sn" placeholder="Soyadın" maxlength="24" autocomplete="off"><select id="cl"><option value="">Şubeni seç</option><option>5A</option><option>5B</option><option>5C</option><option>5D</option><option>5E</option><option value="ÖĞRETMEN" id="optT" hidden>ÖĞRETMEN</option></select></div><div id="ferr" style="color:#ffd0d8;min-height:1.2em;font-size:16px"></div>
   <button class="btn" id="go">▶ Yolculuğa Başla</button>
   <p style="font-size:14px;opacity:.8">Tableti yatay tut. Sol başparmak yürütür, sağ başparmak kamerayı çevirir.</p>
-  <p style="font-size:12px;opacity:.55">Sürüm: 16.12 · 20:50 · düğme her zaman Öğretmenine gönder</p>
+  <p style="margin:2px"><span id="tlnk" style="font-size:12px;opacity:.5;cursor:pointer;text-decoration:underline;pointer-events:auto">öğretmen girişi</span></p>
+  <p style="font-size:12px;opacity:.55">Sürüm: 16.12 · 21:10 · şube seçimi</p>
 </div>
 
 <div id="report" class="layer hidden"><div class="wrap">
@@ -1444,9 +1446,10 @@ $('qbox').style.background=`url(${AS.parch.u}) center/100% 100% no-repeat`;
 $('bmute').onclick=()=>setMute(!muted);
 $('title').style.backgroundImage=`url(${AS.sky.u})`;
 $('tchars').innerHTML=`<img src="${AS.y_front.u}"><div class="dstk" style="aspect-ratio:${AS.dede.w}/${AS.dede.h}"><img src="${AS.dede.u}"><img src="${AS.dede_l.u}"><img src="${AS.dede_r.u}"></div><img src="${AS.gul.u}">`;
+$('tlnk').onclick=()=>{$('optT').hidden=false;$('cl').value='ÖĞRETMEN';$('tlnk').textContent='✔ Öğretmen girişi seçildi'};
 $('go').onclick=async()=>{
   const ad=$('nm').value.trim(),so=$('sn').value.trim(),cl=$('cl').value.trim();
-  if(!ad||!so||!cl){$('ferr').textContent='Lütfen adını, soyadını ve sınıfını yaz.';return}
+  if(!ad||!so||!cl){$('ferr').textContent='Lütfen adını, soyadını yaz ve şubeni seç.';return}
   const cap=w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1).toLocaleLowerCase('tr-TR');
   S.first=cap(ad.split(/\s+/)[0]);S.name=ad.split(/\s+/).map(cap).join(' ')+' '+so.split(/\s+/).map(cap).join(' ');S.cls=cl.toUpperCase();S.teacher=/^(ÖĞRETMEN|OGRETMEN)$/i.test(cl.replace(/İ/g,'I'))||S.cls==='ÖĞRETMEN';if(S.teacher){S.cls='ÖĞRETMEN';if(!$('tbox')){const bx=$('topbtns');
     [['🏡 Köye dön',()=>window.exitToVillage&&window.exitToVillage()],['🎬 Final',()=>window.previewFinale&&window.previewFinale()],['📊 Rapor',()=>showReport()]].reverse().forEach(([t,f],k)=>{const x=document.createElement('button');x.className='btn sm';x.textContent=t;if(!k)x.id='tbox';x.onclick=f;bx.insertBefore(x,bx.firstChild)});const rp=$('brep');if(rp)rp.style.display='none'}}
