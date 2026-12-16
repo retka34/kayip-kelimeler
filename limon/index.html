@@ -160,11 +160,11 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
 
 <div id="report" class="layer hidden"><div class="wrap">
   <h2>Yolculuk Sonuçları</h2>
+  <div style="margin:6px 0 10px"><button class="btn" id="bcopy" style="font-size:20px">📨 Sonuçları öğretmenine gönder</button></div>
   <div id="repwho" style="color:#eee6ff;font-size:18px"></div>
   <div class="stat" id="repstat"></div>
   <div id="reptales"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-    <button class="btn" id="bcopy">📨 Sonuçları Gönder</button>
     <button class="btn" id="bback">↩ Köye Dön</button>
   </div>
   <div id="copynote" style="color:#d9ecff;font-size:15px"></div>
@@ -530,7 +530,7 @@ function buildVillage(state){setMusic('village');
     }}}
 
 async function dedeTalk(){
-  if(Object.keys(S.done).length){await say(['Aferin Yolcu! Sonuçlarına birlikte bakalım.']);showReport();return}
+  if(Object.keys(S.done).length){await say(['Aferin Yolcu! Sonuçlarına bakmadan önce bir işimiz var: sonuçlarını öğretmenine göndermelisin.','Şimdi sonuç ekranını açıyorum. En üstteki "Sonuçları öğretmenine gönder" düğmesine bas.']);showReport();return}
   await say(['Parlayan ışık sütununun altındaki kapıya git, Yolcu.']);canMove=true}
 async function enterTale(i){
   if(S.done[i+1]&&!S.teacher){toast('✔ Bu masalı bitirdin');return}
@@ -1374,7 +1374,7 @@ async function finale(v){
   await say([['Dede','Başardın Yolcu! Bütün masallar yerine oturdu, limon ağacı yeşerdi.']]);
   await showCredits();
   camFree();canMove=true;sendResults();setTask('');
-  await say([['Dede','Yolculuğun bitti! İşte sonuçların.']]);showReport()}
+  await say([['Dede','Yolculuğun bitti! Sonuçlarına bakmadan önce onları öğretmenine göndermelisin.'],['Dede','Sonuç ekranının en üstündeki "Sonuçları öğretmenine gönder" düğmesine bas.']]);showReport()}
 
 window.exitToVillage=function(){
   if(!S.teacher)return;
@@ -1417,7 +1417,7 @@ function showReport(){
     h+=`<div class="tale"><h3><span>${t+1}. ${TALES[t]}</span><span>${f}/${L.acts.length} ilk denemede</span></h3>`;
     L.acts.forEach(a=>{const[c,tx]=classify(a);h+=`<div class="row"><div class="top"><span class="n">${a.name}</span><span style="opacity:.7;font-size:15px">${Math.round(a.ms/1000)} sn</span><span class="pill ${c}">${tx}</span></div>`+subs(a).map(s=>`<div class="sub">${s}</div>`).join('')+'</div>'});h+='</div>'});
   for(let i=0;i<11;i++)if(!played.includes(i))h+=`<div class="tale soon">${i+1}. ${TALES[i]} — henüz oynanmadı</div>`;
-  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';{const bb=$('bcopy');bb.textContent=S.sentAt?'✔ Gönderildi (tekrar gönder)':'📨 Sonuçları Gönder'}
+  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';{const bb=$('bcopy');bb.textContent=S.sentAt?'✔ Gönderildi (tekrar gönder)':'📨 Sonuçları öğretmenine gönder'}
 }
 function reportText(){
   const played=Object.keys(S.log).map(Number).sort((a,b)=>a-b);let s=`LİMON AĞACININ YOLCUSU - SONUÇLAR\nÖğrenci: ${S.name}\nSınıf: ${S.cls}\nTarih: ${new Date().toLocaleString('tr-TR')}\n`;
