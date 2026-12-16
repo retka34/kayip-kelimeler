@@ -164,7 +164,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
   <div class="stat" id="repstat"></div>
   <div id="reptales"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-    <button class="btn" id="bcopy">📋 Sonuçları Kopyala</button>
+    <button class="btn" id="bcopy">📨 Sonuçları Gönder</button>
     <button class="btn" id="bback">↩ Köye Dön</button>
   </div>
   <div id="copynote" style="color:#d9ecff;font-size:15px"></div>
@@ -1398,9 +1398,10 @@ const OGR=(()=>{try{const v=(new URLSearchParams(location.search).get('ogretmen'
 const SID=Math.random().toString(36).slice(2,10);
 function payload(){const rows=[];Object.keys(S.log).map(Number).sort((a,b)=>a-b).forEach(t=>S.log[t].acts.forEach(a=>rows.push({masal:(t+1)+'. '+TALES[t],etkinlik:a.name,sonuc:classify(a)[1],yanlis:a.wrong,sure:Math.round(a.ms/1000),kitap:a.book.join(', '),not:a.notes.join(' | '),sorular:a.gates.map(g=>g.wrong===0?'ilk denemede doğru':g.wrong+' yanlış').join(' / ')})));
   return {sid:SID,ad:S.name,sinif:S.cls,ogretmen:OGR,bitti:Object.keys(S.done).length>=11,rows}}
-async function sendResults(){if(S.teacher)return;
+async function sendResults(){if(S.teacher)return 'teacher';
   if(!ENDPOINT){return 'no'}
-  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())});return 'ok'}catch(e){return 'err'}}
+  for(let k=0;k<3;k++){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())});S.sentAt=Date.now();return 'ok'}catch(e){await wait(1200*(k+1))}}
+  return 'err'}
 
 /* =================== RAPOR =================== */
 function classify(a){return a.assist?['r','Zorlandı ('+a.wrong+' yanlış)']:a.wrong===0?['g','İlk denemede doğru']:['y',a.wrong+' hak harcadı']}
@@ -1416,13 +1417,18 @@ function showReport(){
     h+=`<div class="tale"><h3><span>${t+1}. ${TALES[t]}</span><span>${f}/${L.acts.length} ilk denemede</span></h3>`;
     L.acts.forEach(a=>{const[c,tx]=classify(a);h+=`<div class="row"><div class="top"><span class="n">${a.name}</span><span style="opacity:.7;font-size:15px">${Math.round(a.ms/1000)} sn</span><span class="pill ${c}">${tx}</span></div>`+subs(a).map(s=>`<div class="sub">${s}</div>`).join('')+'</div>'});h+='</div>'});
   for(let i=0;i<11;i++)if(!played.includes(i))h+=`<div class="tale soon">${i+1}. ${TALES[i]} — henüz oynanmadı</div>`;
-  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';
+  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';{const bb=$('bcopy');bb.textContent=S.sentAt?'✔ Gönderildi (tekrar gönder)':'📨 Sonuçları Gönder'}
 }
 function reportText(){
   const played=Object.keys(S.log).map(Number).sort((a,b)=>a-b);let s=`LİMON AĞACININ YOLCUSU - SONUÇLAR\nÖğrenci: ${S.name}\nSınıf: ${S.cls}\nTarih: ${new Date().toLocaleString('tr-TR')}\n`;
   played.forEach(t=>{s+=`\n${t+1}. ${TALES[t]}\n`;S.log[t].acts.forEach(a=>{s+=`  - ${a.name}: ${classify(a)[1]} (${Math.round(a.ms/1000)} sn)\n`;subs(a).forEach(x=>s+=`      ${x.replace('📖 ','')}\n`)})});return s}
-$('bcopy').onclick=async()=>{const t=reportText(),box=$('copybox');box.value=t;box.style.display='block';
-  try{await navigator.clipboard.writeText(t);$('copynote').textContent='✔ Kopyalandı. Öğretmenine yapıştırıp gönderebilirsin.'}catch(e){box.select();$('copynote').textContent='Yukarıdaki yazıyı seçip kopyala ve öğretmenine gönder.'}};
+let sending=false;
+$('bcopy').onclick=async()=>{if(sending)return;const btn=$('bcopy'),note=$('copynote');
+  if(S.teacher){note.textContent='Öğretmen girişinde sonuç gönderilmez.';return}
+  sending=true;btn.disabled=true;btn.textContent='⏳ Gönderiliyor...';note.textContent='';
+  const r=await sendResults();sending=false;btn.disabled=false;
+  if(r==='ok'){btn.textContent='✔ Gönderildi';note.textContent='✔ Sonuçların öğretmenine ulaştı. İstersen tekrar gönderebilirsin, aynı sonuç iki kez yazılmaz.';sfx.ok()}
+  else{btn.textContent='🔁 Tekrar dene';note.textContent='Gönderilemedi. İnternet bağlantına bakıp düğmeye tekrar bas.'}};
 $('bback').onclick=()=>{$('report').classList.add('hidden');canMove=true};
 $('brep').onclick=()=>{if(canMove)showReport()};
 const isFS=()=>document.fullscreenElement||document.webkitFullscreenElement;
