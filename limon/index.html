@@ -156,19 +156,20 @@ button{font-family:inherit;cursor:pointer;border:0;color:#4a3320}
   <div id="form"><input id="nm" placeholder="Adın" maxlength="20" autocomplete="off"><input id="sn" placeholder="Soyadın" maxlength="24" autocomplete="off"><input id="cl" placeholder="Sınıfın (örn. 5-A)" maxlength="8" autocomplete="off"></div><div id="ferr" style="color:#ffd0d8;min-height:1.2em;font-size:16px"></div>
   <button class="btn" id="go">▶ Yolculuğa Başla</button>
   <p style="font-size:14px;opacity:.8">Tableti yatay tut. Sol başparmak yürütür, sağ başparmak kamerayı çevirir.</p>
-  <p style="font-size:12px;opacity:.55">Sürüm: 16.12 · 20:00 · Devam → öğretmenine gönder</p>
+  <p style="font-size:12px;opacity:.55">Sürüm: 16.12 · 20:30 · gönder düğmesi altta da</p>
 </div>
 
 <div id="report" class="layer hidden"><div class="wrap">
   <h2>Yolculuk Sonuçları</h2>
   <div style="margin:6px 0 10px"><button class="btn" id="bcopy" style="font-size:20px">📨 Öğretmenine gönder</button></div>
+  <div id="copynote" style="color:#d9ecff;font-size:15px"></div>
   <div id="repwho" style="color:#eee6ff;font-size:18px"></div>
   <div class="stat" id="repstat"></div>
   <div id="reptales"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
     <button class="btn" id="bback">↩ Köye Dön</button>
   </div>
-  <div id="copynote" style="color:#d9ecff;font-size:15px"></div>
+  <div id="sendbar" style="position:sticky;bottom:0;margin:10px -3vw -40px;padding:12px 3vw 16px;background:linear-gradient(#3c327000,#3c3270 40%);text-align:center"><button class="btn" id="bcopy2" style="font-size:22px;padding:14px 26px">📨 Öğretmenine gönder</button></div>
   <textarea id="copybox" readonly></textarea>
 </div></div>
 
@@ -192,6 +193,7 @@ const S={name:'',first:'Yolcu',cls:'',log:{},done:{}};
 const addr=t=>t;
 function logAct(t,a,ms){(S.log[t]=S.log[t]||{acts:[]}).acts.push({name:a.name,wrong:a.wrong+(a.spent||0),assist:a.assist,ms,gates:a.gates,book:[...a.book],notes:[...a.notes]});
   try{localStorage.setItem('lay_son',JSON.stringify({name:S.name,log:S.log}))}catch(e){}}
+
 /* =================== KİTAP SORULARI (s. sayfa) =================== */
 const Q={
  paket:{page:'s.18',konu:'Dedenin karısının paketle ilgili isteği',q:'Dedenin karısı ölmeden önce, sandıktaki paketle ilgili ne istemişti?',
@@ -287,7 +289,6 @@ function schedule(){if(!AC)return;const P=MP[curMusic]||MP.village;
     if(P.perc==='darbuka'){if(i===0)thud(t,.07,150);else if(i===2||i===5)tick(t,.04,2500);else if(i===3)thud(t,.04,200)}
     if(P.perc==='rain'&&i%2===0)tick(t+Math.random()*.1,.018,6000);
     mNext+=P.step;mStep++}}
-
 
 /* =================== THREE =================== */
 const canvas=$('c');
@@ -1418,18 +1419,20 @@ function showReport(){
     h+=`<div class="tale"><h3><span>${t+1}. ${TALES[t]}</span><span>${f}/${L.acts.length} ilk denemede</span></h3>`;
     L.acts.forEach(a=>{const[c,tx]=classify(a);h+=`<div class="row"><div class="top"><span class="n">${a.name}</span><span style="opacity:.7;font-size:15px">${Math.round(a.ms/1000)} sn</span><span class="pill ${c}">${tx}</span></div>`+subs(a).map(s=>`<div class="sub">${s}</div>`).join('')+'</div>'});h+='</div>'});
   for(let i=0;i<11;i++)if(!played.includes(i))h+=`<div class="tale soon">${i+1}. ${TALES[i]} — henüz oynanmadı</div>`;
-  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';{const bb=$('bcopy');bb.textContent=S.sentAt?'✔ Gönderildi':'📨 Öğretmenine gönder'}
+  $('reptales').innerHTML=h;$('copybox').style.display='none';$('copynote').textContent='';setSendTxt(S.sentAt?'✔ Gönderildi':'📨 Öğretmenine gönder')
 }
 function reportText(){
   const played=Object.keys(S.log).map(Number).sort((a,b)=>a-b);let s=`LİMON AĞACININ YOLCUSU - SONUÇLAR\nÖğrenci: ${S.name}\nSınıf: ${S.cls}\nTarih: ${new Date().toLocaleString('tr-TR')}\n`;
   played.forEach(t=>{s+=`\n${t+1}. ${TALES[t]}\n`;S.log[t].acts.forEach(a=>{s+=`  - ${a.name}: ${classify(a)[1]} (${Math.round(a.ms/1000)} sn)\n`;subs(a).forEach(x=>s+=`      ${x.replace('📖 ','')}\n`)})});return s}
 let sending=false;
-$('bcopy').onclick=async()=>{if(sending)return;const btn=$('bcopy'),note=$('copynote');
+const sendBtns=()=>[$('bcopy'),$('bcopy2')];const setSendTxt=t=>sendBtns().forEach(b=>b.textContent=t);
+async function doSend(){if(sending)return;const note=$('copynote');
   if(S.teacher){note.textContent='Öğretmen girişinde sonuç gönderilmez.';return}
-  sending=true;btn.disabled=true;btn.textContent='⏳ Gönderiliyor...';note.textContent='';
-  const r=await sendResults();sending=false;btn.disabled=false;
-  if(r==='ok'){btn.textContent='✔ Gönderildi';note.textContent='✔ Sonuçların öğretmenine ulaştı. İstersen tekrar gönderebilirsin, aynı sonuç iki kez yazılmaz.';sfx.ok()}
-  else{btn.textContent='🔁 Tekrar dene';note.textContent='Gönderilemedi. İnternet bağlantına bakıp düğmeye tekrar bas.'}};
+  sending=true;sendBtns().forEach(b=>b.disabled=true);setSendTxt('⏳ Gönderiliyor...');note.textContent='';
+  const r=await sendResults();sending=false;sendBtns().forEach(b=>b.disabled=false);
+  if(r==='ok'){setSendTxt('✔ Gönderildi');note.textContent='✔ Sonuçların öğretmenine ulaştı. İstersen tekrar gönderebilirsin, aynı sonuç iki kez yazılmaz.';sfx.ok()}
+  else{setSendTxt('🔁 Tekrar dene');note.textContent='Gönderilemedi. İnternet bağlantına bakıp düğmeye tekrar bas.'}}
+$('bcopy').onclick=doSend;$('bcopy2').onclick=doSend;
 $('bback').onclick=()=>{$('report').classList.add('hidden');canMove=true};
 $('brep').onclick=()=>{if(canMove)showReport()};
 const isFS=()=>document.fullscreenElement||document.webkitFullscreenElement;
