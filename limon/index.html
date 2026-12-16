@@ -1398,7 +1398,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbweL4d1qR8whoDGXXKrkvQ57
 const OGR=(()=>{try{const v=(new URLSearchParams(location.search).get('ogretmen')||'').toLowerCase().replace(/[^a-z]/g,'');return ['selvi','ebru','sinan'].includes(v)?v:''}catch(e){return ''}})();
 const SID=Math.random().toString(36).slice(2,10);
 function payload(){const rows=[];Object.keys(S.log).map(Number).sort((a,b)=>a-b).forEach(t=>S.log[t].acts.forEach(a=>rows.push({masal:(t+1)+'. '+TALES[t],etkinlik:a.name,sonuc:classify(a)[1],yanlis:a.wrong,sure:Math.round(a.ms/1000),kitap:a.book.join(', '),not:a.notes.join(' | '),sorular:a.gates.map(g=>g.wrong===0?'ilk denemede doğru':g.wrong+' yanlış').join(' / ')})));
-  return {sid:SID,ad:S.name,sinif:S.cls,ogretmen:OGR,bitti:Object.keys(S.done).length>=11,rows}}
+  return {sid:SID,ad:S.name,sinif:S.cls,ogretmen:OGR,bitti:Object.keys(S.done).length>=11,tamam:Object.keys(S.done).length,rows}}
 async function sendResults(){if(S.teacher)return 'teacher';
   if(!ENDPOINT){return 'no'}
   for(let k=0;k<3;k++){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())});S.sentAt=Date.now();return 'ok'}catch(e){await wait(1200*(k+1))}}
